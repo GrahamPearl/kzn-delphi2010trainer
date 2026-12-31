@@ -1,0 +1,36 @@
+{
+  "taskId": "a2-t7",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "btnOrder is bkOK and btnClose is bkClose",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "btnOrder",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TBitBtn"
+        },
+        {
+          "comp": "btnOrder",
+          "prop": "Kind",
+          "op": "equals",
+          "value": "bkOK"
+        },
+        {
+          "comp": "btnClose",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TBitBtn"
+        },
+        {
+          "comp": "btnClose",
+          "prop": "Kind",
+          "op": "equals",
+          "value": "bkClose"
+        }
+      ]
+    }
+  ]
+}

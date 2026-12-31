@@ -1,0 +1,25 @@
+{
+  "taskId": "e3-label-caption",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Exact caption, no extra spaces",
+      "weight": 1,
+      "trigger": "btnSetTextClick",
+      "assertions": [
+        {
+          "comp": "lblOutput",
+          "prop": "Caption",
+          "op": "equals",
+          "value": "Delphi 2010 Ready"
+        },
+        {
+          "comp": "lblOutput",
+          "prop": "Caption",
+          "op": "notEquals",
+          "value": "Waiting..."
+        }
+      ]
+    }
+  ]
+}

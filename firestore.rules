@@ -1,0 +1,301 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function mePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasMe() {
+      return signedIn() && exists(mePath());
+    }
+
+    function me() {
+      return get(mePath()).data;
+    }
+
+    // A deactivated account (users/{uid}.disabled == true) has NO role, so it is locked out of everything except reading its own profile.
+    function role() {
+      return hasMe() ? (me().get('disabled', false) == true ? 'none' : me().role) : 'none';
+    }
+
+    function isAdmin() { return role() == 'admin'; }
+    function isDistrict() { return role() == 'district'; }
+    function isTeacher() { return role() == 'teacher'; }
+    function isStudent() { return role() == 'student'; }
+    function isStaffReader() { return isAdmin() || isDistrict(); }
+
+    // ───── First-run bootstrap of the very first administrator (see public/setup.html) ─────
+    function setupPath() { return /databases/$(database)/documents/config/setup; }
+    function gatePath() { return /databases/$(database)/documents/setupGate/secret; }
+    function claimPath(id) { return /databases/$(database)/documents/setupClaims/$(id); }
+    function setupOpen() { return !exists(setupPath()); }
+
+    // If the deployer created a setup code (scripts/create-setup-code.mjs) the batch must carry the same code.
+    function setupGateOk() {
+      return !exists(gatePath()) ||
+        (existsAfter(claimPath(request.auth.uid)) &&
+         getAfter(claimPath(request.auth.uid)).data.token == get(gatePath()).data.token);
+    }
+
+    // A verified person may create THEIR OWN admin profile only inside the same atomic batch that creates config/setup,
+    // and only while config/setup does not exist yet.
+    function firstAdminBootstrap(uid) {
+      return signedIn() && request.auth.uid == uid && setupOpen() && existsAfter(setupPath()) &&
+        request.auth.token.email_verified == true &&
+        request.resource.data.role == 'admin' &&
+        request.resource.data.keys().hasOnly(['username', 'email', 'displayName', 'role', 'districtId', 'schoolId',
+                                              'mustChangePassword', 'disabled', 'createdAt', 'updatedAt']);
+    }
+
+    function sameDistrict(docData) {
+      return isDistrict() && docData.districtId == me().districtId;
+    }
+
+    match /schools/{schoolId} {
+      allow read: if isAdmin() || (isDistrict() && resource.data.districtId == me().districtId)
+        || (isTeacher() && me().schoolId == schoolId);
+      allow write: if isAdmin();
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (
+        request.auth.uid == uid ||
+        isAdmin() ||
+        sameDistrict(resource.data) ||
+        (isTeacher() && resource.data.schoolId == me().schoolId && resource.data.role == 'student')
+      );
+
+      // Teacher can provision student docs for own school; Admin can create teachers/staff
+      allow create: if isAdmin() || firstAdminBootstrap(uid) || (
+        isTeacher() &&
+        request.resource.data.role == 'student' &&
+        request.resource.data.schoolId == me().schoolId &&
+        request.resource.data.teacherUid == request.auth.uid
+      );
+
+      // Users may only clear mustChangePassword or update displayName on own doc
+      allow update: if isAdmin() || (
+        request.auth.uid == uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'mustChangePassword', 'updatedAt'])
+      ) || (
+        // A teacher manages THEIR OWN learners: rename, move to another of their own classes, deactivate/reactivate.
+        isTeacher() && resource.data.role == 'student' && resource.data.teacherUid == request.auth.uid &&
+        resource.data.schoolId == me().schoolId &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'classId', 'disabled', 'updatedAt']) &&
+        get(/databases/$(database)/documents/classes/$(request.resource.data.classId)).data.teacherUid == request.auth.uid
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    match /classes/{classId} {
+      allow read: if signedIn() && (
+        isAdmin() ||
+        sameDistrict(resource.data) ||
+        (isTeacher() && resource.data.teacherUid == request.auth.uid) ||
+        (isStudent() && me().classId == classId)
+      );
+      allow create: if isAdmin() || (isTeacher() && request.resource.data.teacherUid == request.auth.uid);
+      // Teachers may rename or archive their own classes, never reassign them. Hard deletion stays with administrators.
+      allow update: if isAdmin() || (isTeacher() && resource.data.teacherUid == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'grade', 'archived', 'archivedAt', 'updatedAt']));
+      allow delete: if isAdmin();
+    }
+
+    // Hidden teacher/grading tests — NEVER readable by students
+    match /taskSecretTests/{taskId} {
+      allow read: if isAdmin() || isDistrict() || isTeacher();
+      allow write: if isAdmin();
+    }
+
+    match /submissions/{subId} {
+      allow read: if signedIn() && (
+        isAdmin() ||
+        sameDistrict(resource.data) ||
+        (isTeacher() && resource.data.teacherUid == request.auth.uid) ||
+        (isStudent() && resource.data.studentUid == request.auth.uid)
+      );
+
+      // METADATA ONLY (design v2.1 §3.1): scores, attempts, status, hashes. Learner code lives only in taskReviews (7 days).
+      allow create, update: if isStudent() &&
+        request.resource.data.studentUid == request.auth.uid &&
+        request.resource.data.classId == me().classId &&
+        request.resource.data.teacherUid == me().teacherUid &&
+        request.resource.data.schoolId == me().schoolId &&
+        request.resource.data.districtId == me().districtId &&
+        !('codeSnapshot' in request.resource.data) && !('dfmSnapshot' in request.resource.data) &&
+        request.resource.data.expireAt is timestamp &&
+        request.resource.data.expireAt <= request.time + duration.value(366, 'd');
+
+      allow delete: if isAdmin();
+    }
+
+    match /quizAttempts/{attemptId} {
+      allow read: if signedIn() && (
+        isAdmin() ||
+        sameDistrict(resource.data) ||
+        (isTeacher() && resource.data.teacherUid == request.auth.uid) ||
+        (isStudent() && resource.data.studentUid == request.auth.uid)
+      );
+
+      allow create, update: if isStudent() &&
+        request.resource.data.studentUid == request.auth.uid &&
+        request.resource.data.classId == me().classId &&
+        request.resource.data.teacherUid == me().teacherUid &&
+        request.resource.data.schoolId == me().schoolId &&
+        request.resource.data.districtId == me().districtId;
+
+      allow delete: if isAdmin();
+    }
+
+    // ───── Completion review packages: CODE + DFM + diff, kept 7 days (TTL on expireAt) ─────
+    // `get` hides expired documents even before TTL deletes them (deletion can lag by about a day);
+    // `list` cannot test request.time, so clients must also filter expireAt (the UIs do).
+    function reviewReader(d) {
+      return isAdmin() || sameDistrict(d) ||
+        (isTeacher() && d.teacherUid == request.auth.uid) ||
+        (isStudent() && d.studentUid == request.auth.uid) ||
+        (d.get('pinned', false) == true && request.auth.uid in d.get('moderatorUids', []) &&
+          hasMe() && me().districtId == d.districtId);        // pinned for moderation: assigned reviewer, same district, read-only
+    }
+
+    match /taskReviews/{id} {
+      allow get: if signedIn() && resource.data.expireAt > request.time && reviewReader(resource.data);
+      allow list: if signedIn() && reviewReader(resource.data);
+
+      // Learner writes their own package. Retention is bounded (7 days + 1 day of clock-skew slack); pinned work cannot be overwritten.
+      allow create, update: if isStudent() &&
+        request.resource.data.studentUid == request.auth.uid &&
+        request.resource.data.classId == me().classId &&
+        request.resource.data.teacherUid == me().teacherUid &&
+        request.resource.data.schoolId == me().schoolId &&
+        request.resource.data.districtId == me().districtId &&
+        request.resource.data.expireAt is timestamp &&
+        request.resource.data.expireAt <= request.time + duration.value(8, 'd') &&
+        request.resource.data.codeSnapshot.size() < 60000 &&
+        request.resource.data.get('diffPas', '').size() < 120000 &&
+        (resource == null || resource.data.get('pinned', false) == false);
+
+      // PIN FOR MODERATION / mark as reviewed (teacher only). May touch ONLY these fields, never the code,
+      // and can extend retention to at most 6 months (183 days) — max 3 moderators.
+      allow update: if isTeacher() && resource.data.teacherUid == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['pinned', 'pinnedBy', 'pinnedAt', 'pinReason', 'moderatorUids', 'expireAt', 'reviewed', 'pinHistory']) &&
+        request.resource.data.expireAt <= request.time + duration.value(184, 'd') &&
+        request.resource.data.get('moderatorUids', []).size() <= 3;
+
+      allow delete: if isAdmin();
+    }
+
+    // ───── Marks: teacher-recorded results. NO code. ─────
+    match /marks/{id} {
+      allow read: if signedIn() && (
+        isAdmin() || sameDistrict(resource.data) ||
+        (isTeacher() && resource.data.teacherUid == request.auth.uid) ||
+        (isStudent() && resource.data.studentUid == request.auth.uid));
+      allow create, update: if isTeacher() &&
+        request.resource.data.teacherUid == request.auth.uid &&
+        request.resource.data.schoolId == me().schoolId &&
+        !('codeSnapshot' in request.resource.data) &&
+        request.resource.data.expireAt is timestamp &&
+        request.resource.data.expireAt <= request.time + duration.value(366, 'd');
+      allow delete: if isAdmin();
+    }
+
+    // ───── Aggregated diagnostic counts (error-code analytics). No code, no identifiers. ─────
+    match /diagStats/{id} {
+      allow read: if signedIn() && (
+        isAdmin() || sameDistrict(resource.data) ||
+        (isTeacher() && resource.data.teacherUid == request.auth.uid) ||
+        (isStudent() && resource.data.studentUid == request.auth.uid));
+      allow create, update: if isStudent() &&
+        request.resource.data.studentUid == request.auth.uid &&
+        request.resource.data.classId == me().classId &&
+        request.resource.data.teacherUid == me().teacherUid &&
+        request.resource.data.schoolId == me().schoolId &&
+        request.resource.data.districtId == me().districtId &&
+        request.resource.data.expireAt <= request.time + duration.value(366, 'd');
+      allow delete: if isAdmin();
+    }
+
+    // ───── Username routing index: lets the public "forgot password" page route a request without exposing any names ─────
+    // One document per username: {role, teacherUid, classId, schoolId, districtId}. `get` is public (usernames cannot be listed).
+    match /usernameIndex/{username} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin() || (isTeacher() && request.resource.data.role == 'student' &&
+        request.resource.data.teacherUid == request.auth.uid && request.resource.data.schoolId == me().schoolId);
+      allow delete: if isAdmin() || (isTeacher() && resource.data.teacherUid == request.auth.uid);
+    }
+
+    // ───── Password-reset requests (document id = username → at most one open request per person) ─────
+    // Created by the learner on the public page (no sign-in) or by their teacher. An administrator later issues the
+    // temporary password with scripts/process-reset-requests.mjs (Admin SDK on the admin's computer — no paid server needed).
+    function validResetShape(username) {
+      return request.resource.data.keys().hasOnly(['username', 'fullName', 'note', 'role', 'teacherUid', 'classId', 'schoolId', 'districtId', 'status', 'via', 'createdAt', 'expireAt']) &&
+        request.resource.data.username == username && username.matches('^[a-z0-9][a-z0-9._-]{2,39}$') &&
+        request.resource.data.status == 'pending' && request.resource.data.createdAt == request.time &&
+        request.resource.data.fullName is string && request.resource.data.fullName.size() <= 80 &&
+        request.resource.data.get('note', '').size() <= 200 &&
+        request.resource.data.expireAt is timestamp && request.resource.data.expireAt <= request.time + duration.value(31, 'd') &&
+        exists(/databases/$(database)/documents/usernameIndex/$(username)) &&
+        request.resource.data.role == get(/databases/$(database)/documents/usernameIndex/$(username)).data.role &&
+        request.resource.data.teacherUid == get(/databases/$(database)/documents/usernameIndex/$(username)).data.get('teacherUid', null) &&
+        request.resource.data.classId == get(/databases/$(database)/documents/usernameIndex/$(username)).data.get('classId', null) &&
+        request.resource.data.schoolId == get(/databases/$(database)/documents/usernameIndex/$(username)).data.schoolId &&
+        request.resource.data.districtId == get(/databases/$(database)/documents/usernameIndex/$(username)).data.districtId;
+    }
+    match /passwordResetRequests/{username} {
+      allow create: if validResetShape(username) &&
+        ((request.auth == null && request.resource.data.via == 'learner') ||
+         (isTeacher() && request.resource.data.via == 'teacher' && request.resource.data.teacherUid == request.auth.uid));
+      allow read: if signedIn() && (isAdmin() || (isTeacher() && resource.data.teacherUid == request.auth.uid));
+      // Only the status may change: the owning teacher approves/declines their learners' requests; administrators handle all (incl. staff).
+      allow update: if signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']) &&
+        request.resource.data.status in ['approved', 'declined'] &&
+        (isAdmin() || (isTeacher() && resource.data.teacherUid == request.auth.uid));
+      allow delete: if isAdmin() || (isTeacher() && resource.data.teacherUid == request.auth.uid);
+    }
+
+    // ───── Setup marker and organisation settings ─────
+    // World-readable so setup.html / index.html can tell whether first-run setup is finished. Holds no secrets.
+    match /config/setup {
+      allow read: if true;
+      allow create: if signedIn() && setupOpen() && request.auth.token.email_verified == true &&
+        request.resource.data.keys().hasOnly(['completedAt', 'version']) &&
+        existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin' &&
+        setupGateOk();
+      allow update, delete: if false;                 // immutable once written
+    }
+
+    // Other settings (retention, organisation name): readable by signed-in users, written by administrators.
+    match /config/{doc} {
+      allow read: if signedIn();
+      allow write: if isAdmin() && doc != 'setup';
+    }
+
+    // Deployer-created secret (Admin SDK / console only). Clients can never read or write it; rules may `get()` it.
+    match /setupGate/{id} { allow read, write: if false; }
+
+    // The claimant's copy of the setup code, written inside the bootstrap batch. Unreadable by everyone.
+    match /setupClaims/{uid} {
+      allow create: if signedIn() && request.auth.uid == uid && setupOpen() &&
+        request.resource.data.keys().hasOnly(['token', 'createdAt']);
+      allow read, update, delete: if false;
+    }
+
+    // ADDITION (not in the original spec): Section 1.1 requires privileged admin
+    // actions to be logged, but the spec rules had no audit collection.
+    // Append-only for admins; nobody can edit or delete entries.
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.actorUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}

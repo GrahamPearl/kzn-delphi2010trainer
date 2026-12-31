@@ -1,0 +1,9 @@
+{
+  "taskId": "arr2d-01-row-total",
+  "hiddenTests": [
+    { "id": "hid-1", "name": "First row", "weight": 1, "inputs": { "edtRow": "1" }, "trigger": "btnTotalClick",
+      "assertions": [ { "comp": "lblTotal", "prop": "Caption", "op": "equals", "value": "10" } ] },
+    { "id": "hid-2", "name": "Last row", "weight": 1, "inputs": { "edtRow": "3" }, "trigger": "btnTotalClick",
+      "assertions": [ { "comp": "lblTotal", "prop": "Caption", "op": "equals", "value": "30" } ] }
+  ]
+}

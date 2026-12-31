@@ -1,0 +1,91 @@
+{
+  "taskId": "a2-t4",
+  "snapshot": {
+    "form": {
+      "name": "frmMain",
+      "caption": "Tuckshop Order Designer",
+      "left": 16,
+      "top": 8,
+      "width": 480,
+      "height": 368,
+      "color": "clBtnFace"
+    },
+    "components": [
+      {
+        "name": "rgpStream",
+        "type": "TRadioGroup",
+        "width": 200,
+        "height": 80,
+        "items": [
+          "IT",
+          "CAT",
+          "EGD"
+        ],
+        "itemIndex": 0,
+        "caption": "Subject Stream",
+        "left": 16,
+        "top": 16,
+        "tabOrder": 0
+      },
+      {
+        "name": "sedTickets",
+        "type": "TSpinEdit",
+        "width": 96,
+        "height": 24,
+        "value": 2,
+        "minValue": 1,
+        "maxValue": 20,
+        "left": 16,
+        "top": 112,
+        "tabOrder": 1
+      },
+      {
+        "name": "redReceipt",
+        "type": "TRichEdit",
+        "width": 200,
+        "height": 96,
+        "lines": [
+          "Item\tQty\tTotal",
+          "------------------------"
+        ],
+        "left": 16,
+        "top": 152,
+        "tabOrder": 2
+      },
+      {
+        "name": "pnlExtras",
+        "type": "TPanel",
+        "width": 200,
+        "height": 72,
+        "left": 16,
+        "top": 256
+      },
+      {
+        "name": "chkCheese",
+        "type": "TCheckBox",
+        "width": 136,
+        "height": 24,
+        "parent": "pnlExtras",
+        "caption": "Extra Cheese",
+        "left": 8,
+        "top": 8,
+        "tabOrder": 0
+      },
+      {
+        "name": "chkDrink",
+        "type": "TCheckBox",
+        "width": 136,
+        "height": 24,
+        "parent": "pnlExtras",
+        "caption": "Cold Drink",
+        "left": 8,
+        "top": 40,
+        "tabOrder": 1
+      }
+    ],
+    "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    rgpStream: TRadioGroup;\n    sedTickets: TSpinEdit;\n    redReceipt: TRichEdit;\n    pnlExtras: TPanel;\n    chkCheese: TCheckBox;\n    chkDrink: TCheckBox;\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+  },
+  "session": {
+    "ran": true
+  }
+}

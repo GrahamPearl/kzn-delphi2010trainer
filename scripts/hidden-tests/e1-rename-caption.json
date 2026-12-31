@@ -1,0 +1,49 @@
+{
+  "taskId": "e1-rename-caption",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Label has a visible size",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "lblTitle",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TLabel"
+        },
+        {
+          "comp": "lblTitle",
+          "prop": "Width",
+          "op": "regex",
+          "value": "^[1-9]\\d*$"
+        },
+        {
+          "comp": "lblTitle",
+          "prop": "Height",
+          "op": "regex",
+          "value": "^[1-9]\\d*$"
+        }
+      ]
+    },
+    {
+      "id": "hid-2",
+      "name": "Button has a visible size",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "btnGreet",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TButton"
+        },
+        {
+          "comp": "btnGreet",
+          "prop": "Width",
+          "op": "regex",
+          "value": "^[1-9]\\d*$"
+        }
+      ]
+    }
+  ]
+}

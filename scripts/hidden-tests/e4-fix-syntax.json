@@ -1,0 +1,31 @@
+{
+  "taskId": "e4-fix-syntax",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Caption and dialog both correct",
+      "weight": 1,
+      "trigger": "btnFixClick",
+      "assertions": [
+        {
+          "comp": "lblStatus",
+          "prop": "Caption",
+          "op": "equals",
+          "value": "Fixed"
+        },
+        {
+          "comp": "@messages",
+          "prop": "first",
+          "op": "equals",
+          "value": "Syntax repaired"
+        },
+        {
+          "comp": "@messages",
+          "prop": "count",
+          "op": "equals",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

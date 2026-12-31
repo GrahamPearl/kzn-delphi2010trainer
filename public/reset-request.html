@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Forgot your password? – Delphi INFT Platform</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <!-- Mount hook: js/pages/reset-request-ui.js. Public page: no sign-in needed (the learner cannot sign in). -->
+  <main class="login-card panel" id="reset-root" data-page="reset-request">
+    <header>Forgot your password?</header>
+    <form class="body" id="reset-form" novalidate>
+      <p>Ask your teacher for a new <b>temporary password</b>. Type your username and full name. Your teacher will check that it is really you, and an administrator will then create the temporary password.</p>
+      <div class="field"><label for="rq-username">Username</label><input type="text" id="rq-username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div class="field"><label for="rq-name">Full name</label><input type="text" id="rq-name" autocomplete="name" maxlength="80" required></div>
+      <div class="field"><label for="rq-note">Message for your teacher (optional)</label><input type="text" id="rq-note" maxlength="200"></div>
+      <div class="hp" aria-hidden="true"><label for="rq-website">Leave this empty</label><input type="text" id="rq-website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit" class="primary" id="btn-request">Ask for a reset</button>
+      <p class="msg error" id="rq-error" role="alert" hidden></p>
+      <p class="muted">Remember: you must also <b>tell your teacher</b> in class. You can only ask once until your teacher answers.</p>
+      <p><a href="index.html">← Back to sign in</a></p>
+    </form>
+    <div class="body" id="reset-done" hidden>
+      <p class="msg success" role="status">Thank you. If that username exists, your teacher has been asked to check your request.</p>
+      <p>Your teacher will tell you when your temporary password is ready. When you sign in with it, you will be asked to choose a new password.</p>
+      <p><a class="btn" href="index.html">Back to sign in</a></p>
+    </div>
+  </main>
+  <script type="module" src="js/pages/reset-request-ui.js"></script>
+</body>
+</html>

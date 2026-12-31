@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embarcadero Delphi 2010 – INFT Platform</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/delphi2010.css">
+</head>
+<body>
+  <!-- Mount hook: js/pages/ide-ui.js builds the IDE inside #ide-root (?task=<id>&module=<id> or ?sandbox=1). -->
+  <div class="d2" id="ide-root" data-page="ide">
+
+    <div class="d2-titlebar">
+      <div class="d2-titleleft"><span class="logo" aria-hidden="true">D</span><span class="title" id="window-title">Project1.dpr - Embarcadero Delphi 2010 - Unit1 [Design]</span></div>
+      <div class="d2-titleright"><span class="d2-chip" id="who"></span><span class="d2-chip">CAPS Grade 10 IT</span><span class="d2-chip d2-score" id="score-chip" role="status">Score: 0</span><span class="d2-chip ok" id="progress-badge" role="status">Solved: 0/0</span></div>
+    </div>
+
+    <div class="d2-menubar">
+      <div class="d2-group">
+        <button type="button" class="d2-btn" id="mnu-new">New Application</button>
+        <button type="button" class="d2-btn" id="mnu-delete">Delete (Del)</button>
+        <button type="button" class="d2-btn" id="mnu-toggle">Toggle Form/Code (F12)</button>
+        <button type="button" class="d2-btn run" id="mnu-run">Run (F9)</button>
+        <button type="button" class="d2-btn" id="mnu-cheat">Pascal Cheat Sheet</button>
+      </div>
+      <div class="d2-group"><label for="mode-select" class="visually-hidden">Module</label><span>Mode:</span><select id="mode-select" class="d2-select"></select></div>
+    </div>
+
+    <div class="d2-toolbar" role="toolbar" aria-label="IDE actions">
+      <div class="d2-group">
+        <button type="button" class="d2-btn run" id="btn-run" title="Compile and run (F9)">▶ Run (F9)</button>
+        <button type="button" class="d2-btn stop" id="btn-stop" title="Stop the running form">■ Reset</button>
+        <button type="button" class="d2-btn" id="btn-compile" title="Syntax check"><b class="tick">✓</b> Compile</button>
+        <span class="d2-sep"></span>
+        <button type="button" class="d2-btn" id="btn-snap" aria-pressed="true" title="Snap to the 8px grid">Snap Grid: ON</button>
+        <button type="button" class="d2-btn" id="btn-center" title="Centre horizontally on the form">Align Center</button>
+        <button type="button" class="d2-btn" id="btn-front">Bring Front</button>
+        <button type="button" class="d2-btn" id="btn-back">Send Back</button>
+        <button type="button" class="d2-btn danger" id="btn-delete">Delete</button>
+        <span class="d2-sep"></span>
+        <button type="button" class="d2-btn" id="btn-undo">Undo</button>
+        <button type="button" class="d2-btn" id="btn-redo">Redo</button>
+        <button type="button" class="d2-btn" id="btn-taborder" aria-pressed="false" title="Show or hide the TabOrder badges on the form">Show TabOrder Badges</button>
+      </div>
+      <div class="d2-group">
+        <span id="save-state" class="d2-status" aria-live="polite"></span>
+        <button type="button" class="d2-btn boxed" id="btn-save">Save draft</button>
+        <button type="button" class="d2-btn boxed" id="btn-submit">Submit for grading</button>
+        <button type="button" class="d2-btn boxed" id="btn-contrast" aria-pressed="false">High contrast</button>
+        <button type="button" class="d2-btn boxed" id="btn-logout">Sign out</button>
+        <button type="button" class="d2-btn amber" id="btn-tasks-toggle" aria-expanded="true">Hide Tasks ▲</button>
+      </div>
+    </div>
+
+    <section class="d2-tasks" id="activities-section" aria-label="Guided activities">
+      <div class="d2-tasks-row">
+        <div class="d2-pills" id="task-pills" role="tablist" aria-label="Tasks in this module"></div>
+        <div class="d2-group">
+          <button type="button" class="d2-action" id="btn-starter">Load Starter Form &amp; Code</button>
+          <button type="button" class="d2-action hint" id="btn-hint">Hint</button>
+          <button type="button" class="d2-action check" id="btn-check">Check Task</button>
+        </div>
+      </div>
+      <div class="d2-banner">
+        <div class="d2-minw">
+          <div><span class="d2-part" id="task-part"></span><span class="code" id="task-code">E1</span><span class="name" id="task-title">Loading…</span><span class="status" id="task-status" role="status"></span></div>
+          <p id="task-goal"></p>
+        </div>
+        <div class="d2-hint" id="task-hint" hidden></div>
+      </div>
+    </section>
+
+    <div class="d2-mirror"><div class="d2-mirror-main"><b>Visual → Code Mirror:</b><code id="mirror-text">Select or edit a component to see how it maps to Delphi code.</code></div><span class="muted">Double-click a control to jump to its event handler</span></div>
+
+    <div class="d2-work">
+      <aside class="d2-side left" aria-label="Structure and Object Inspector">
+        <div class="d2-structure" data-pane="pane-structure">
+          <div class="d2-head"><span>Structure</span><small id="structure-count">1 item(s)</small></div>
+          <div class="d2-tree" id="structure-tree"></div>
+        </div>
+        <div class="d2-oi" data-pane="pane-inspector">
+          <div class="d2-head"><span>Object Inspector</span><small id="oi-target">Form1</small></div>
+          <div class="d2-oi-pick"><label class="visually-hidden" for="oi-dropdown">Selected object</label><select id="oi-dropdown"></select></div>
+          <div class="d2-oi-tabs" role="tablist"><button type="button" role="tab" id="oi-tab-props" class="is-active" aria-selected="true">Properties</button><button type="button" role="tab" id="oi-tab-events" aria-selected="false">Events</button></div>
+          <div class="d2-oi-rows" id="oi-rows"></div>
+        </div>
+      </aside>
+
+      <main class="d2-center">
+        <div class="d2-filetabs">
+          <div class="d2-group"><span class="d2-file">Unit1.pas</span><span class="d2-place" id="place-indicator" hidden></span></div>
+          <label class="colorize" id="colorize-wrap" hidden><input type="checkbox" id="chk-colorize" checked><span>Colorize Keywords</span></label>
+        </div>
+
+        <div class="d2-pane d2-pane-design" id="pane-design" data-pane="pane-design" role="tabpanel" aria-labelledby="tab-design">
+          <div class="d2-formbox" id="form-box">
+            <div class="d2-formbar" id="form-bar"><span id="form-title">Form1</span><span class="btns" aria-hidden="true"><i>_</i><i>□</i><i>✕</i></span></div>
+            <div class="d2-surface vcl-grid-8" id="form-surface"></div>
+            <div class="form-resize" id="form-resize" title="Resize form"></div>
+          </div>
+        </div>
+        <div class="d2-pane d2-pane-code" id="pane-code" data-pane="pane-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+          <pre class="code-gutter" id="code-gutter" aria-hidden="true">1</pre>
+          <div class="code-stack">
+            <pre class="code-layer code-overlay" id="code-overlay" aria-hidden="true"></pre>
+            <textarea class="code-layer code-input" id="code-input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Unit1.pas source code"></textarea>
+          </div>
+        </div>
+        <div class="d2-pane d2-pane-dfm" id="pane-dfm" data-pane="pane-dfm" role="tabpanel" aria-labelledby="tab-dfm" hidden><pre id="dfm-view" tabindex="0" aria-label="Unit1.dfm (read-only)"></pre></div>
+
+        <div class="d2-bottomtabs">
+          <div class="d2-group" role="tablist" aria-label="Editor views">
+            <button type="button" role="tab" class="d2-tab" id="tab-design" data-pane="pane-design" aria-selected="true" aria-controls="pane-design">Design</button>
+            <button type="button" role="tab" class="d2-tab" id="tab-code" data-pane="pane-code" aria-selected="false" aria-controls="pane-code">Code</button>
+            <button type="button" role="tab" class="d2-tab" id="tab-dfm" data-pane="pane-dfm" aria-selected="false" aria-controls="pane-dfm">DFM</button>
+          </div>
+          <div class="d2-status" id="cursor-status">Design • Form1</div>
+        </div>
+
+        <div class="d2-bottom">
+          <section class="d2-messages" aria-label="Messages" data-pane="pane-messages">
+            <div class="d2-head"><span>Messages — Compiler &amp; Execution Output</span><button type="button" class="d2-btn on-dark" id="btn-clear-log">Clear</button></div>
+            <div class="d2-log" id="messages-log" role="log" aria-live="polite"></div>
+          </section>
+          <section class="d2-live" aria-label="Live form">
+            <div class="d2-head"><span id="live-title">Live Form (Press Run F9)</span><button type="button" class="d2-btn on-dark" id="btn-live-stop">Stop</button></div>
+            <div class="d2-live-stage" id="live-stage"></div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="d2-side right" aria-label="Tool Palette" data-pane="pane-palette">
+        <div class="d2-head"><span>Tool Palette</span><small>VCL</small></div>
+        <div class="d2-pal-filter"><label class="visually-hidden" for="palette-filter">Search components</label><input type="text" id="palette-filter" placeholder="Search components…" autocomplete="off"></div>
+        <div class="d2-pal" id="palette"></div>
+      </aside>
+    </div>
+
+    <dialog class="d2-dialog" id="msg-dialog" aria-labelledby="msg-title">
+      <div class="d2-dialog-cap"><span id="msg-title">Project1</span></div>
+      <div class="d2-dialog-body"><span class="info" aria-hidden="true">i</span><div id="msg-text"></div></div>
+      <div class="d2-dialog-foot"><button type="button" id="msg-ok" autofocus>OK</button></div>
+    </dialog>
+    <dialog class="d2-dialog" id="quiz-dialog" aria-labelledby="quiz-title">
+      <div class="d2-dialog-cap"><span id="quiz-title">Quick check</span><button type="button" id="quiz-close" class="d2-btn on-dark" aria-label="Close">✕</button></div>
+      <div class="d2-dialog-body d2-quiz-body"><div><p id="quiz-question"></p><div id="quiz-opts"></div><p class="d2-quiz-explain" id="quiz-explain" hidden></p></div></div>
+      <div class="d2-dialog-foot"><button type="button" id="quiz-continue" hidden>Continue</button></div>
+    </dialog>
+    <div class="d2-toast" id="toast" role="status" aria-live="polite" hidden></div>
+    <dialog class="d2-dialog d2-cheat" id="cheat-dialog" aria-labelledby="cheat-title">
+      <div class="d2-dialog-cap"><span id="cheat-title">Grade 10 Delphi (Object Pascal) — Quick Reference</span><button type="button" id="cheat-close" class="d2-btn on-dark" aria-label="Close">✕</button></div>
+      <div class="d2-cheat-body">
+        <section><h3>1. Assignment vs Comparison</h3><div>lblOut.Caption := 'Hello';   // := assigns a value
+if iMark &gt;= 50 then            // = compares equality</div></section>
+        <section><h3>2. Variables &amp; Type Conversions</h3><div>var iNum: Integer; rPrice: Real; sName: String; bOk: Boolean;
+iNum := StrToInt(edtNum.Text);          // String -&gt; Integer
+rPrice := StrToFloat(edtPrice.Text);    // String -&gt; Real
+lblOut.Caption := IntToStr(iNum);       // Integer -&gt; String
+lblOut.Caption := FloatToStrF(rTotal, ffCurrency, 8, 2);   // R0.00</div></section>
+        <section><h3>3. DIV, MOD, Selection &amp; Loops</h3><div>iGroups := iTotal div iSize;  iLeftover := iTotal mod iSize;
+if iMark &gt;= 80 then lblOut.Caption := 'Distinction' else lblOut.Caption := 'Pass';
+for i := 1 to 5 do memLog.Lines.Add(IntToStr(i));</div></section>
+        <section><h3>4. Strings (1-based!) &amp; Dialogs</h3><div>sFirst := sName[1];  iLen := Length(sName);  iPos := Pos('a', sName);
+ShowMessage('Message text');   sAns := InputBox('Title', 'Prompt', 'Default');
+edt1.Text, lbl1.Caption, pnl1.Color := clSkyBlue, chk1.Checked, sed1.Value</div></section>
+      </div>
+    </dialog>
+  </div>
+  <script type="module" src="js/pages/ide-ui.js"></script>
+</body>
+</html>

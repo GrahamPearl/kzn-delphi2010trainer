@@ -1,0 +1,18 @@
+{
+  "taskId": "a2-t3",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "redReceipt is a TRichEdit",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "redReceipt",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TRichEdit"
+        }
+      ]
+    }
+  ]
+}

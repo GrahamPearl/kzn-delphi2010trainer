@@ -1,0 +1,11 @@
+{
+  "taskId": "str-02-count-vowels",
+  "hiddenTests": [
+    { "id": "hid-1", "name": "Mixed case", "weight": 1, "inputs": { "edtWord": "AeIoU" }, "trigger": "btnCountClick",
+      "assertions": [ { "comp": "lblCount", "prop": "Caption", "op": "equals", "value": "5" } ] },
+    { "id": "hid-2", "name": "Vowel at first and last position", "weight": 2, "inputs": { "edtWord": "abca" }, "trigger": "btnCountClick",
+      "assertions": [ { "comp": "lblCount", "prop": "Caption", "op": "equals", "value": "2" } ] },
+    { "id": "hid-3", "name": "Empty string", "weight": 1, "inputs": { "edtWord": "" }, "trigger": "btnCountClick",
+      "assertions": [ { "comp": "lblCount", "prop": "Caption", "op": "equals", "value": "0" } ] }
+  ]
+}

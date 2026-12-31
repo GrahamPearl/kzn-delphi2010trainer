@@ -1,0 +1,1018 @@
+{
+  "schemaVersion": "1.1.0",
+  "moduleId": "activity-1-pane-navigation",
+  "activity": 1,
+  "grade": 10,
+  "curriculum": "CAPS",
+  "guided": true,
+  "cumulative": true,
+  "namingMode": "delphi",
+  "title": "Activity 1 – Pane Navigation & Visual Scaffolding",
+  "tasks": [
+    {
+      "id": "a1-t1",
+      "code": "T1",
+      "order": 1,
+      "part": "Part A • Pane Scavenger Hunt",
+      "tier": "easy",
+      "points": 10,
+      "title": "Find the Object Inspector",
+      "targetPane": "pane-inspector",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-inspector"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Click the Object Inspector pane (bottom-left, or press F11) where component properties like Caption and Color are edited.",
+      "desc": "Click the Object Inspector pane (bottom-left, or press F11) where component properties like Caption and Color are edited.",
+      "hintQuiz": {
+        "question": "Where in Delphi 2010 do you change design-time properties (Caption, Color, Font) and link Events?",
+        "optionA": "The Object Inspector pane in the bottom-left corner (shortcut F11).",
+        "optionB": "The Tool Palette on the far right side of the screen.",
+        "correct": "A",
+        "explain": "Correct! The Object Inspector displays Properties and Events for whichever component is currently selected."
+      },
+      "successMsg": "Great navigation! You located the Object Inspector.",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grade 10 IT Welcome",
+          "left": 16,
+          "top": 8,
+          "width": 440,
+          "height": 304,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TPanel",
+            "name": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 400,
+            "height": 56,
+            "color": "clCream",
+            "fontSize": 11,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTitle",
+            "parent": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 180,
+            "height": 24,
+            "caption": "Welcome Learner",
+            "fontSize": 12,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 16,
+            "top": 96,
+            "width": 112,
+            "height": 20,
+            "caption": "Enter your name:",
+            "fontSize": 10
+          },
+          {
+            "type": "TEdit",
+            "name": "Edit1",
+            "left": 136,
+            "top": 92,
+            "width": 176,
+            "height": 24,
+            "text": "Thabo",
+            "fontSize": 10
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 136,
+            "top": 136,
+            "width": 120,
+            "height": 32,
+            "caption": "Greet Learner",
+            "fontSize": 10,
+            "fontBold": true,
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 16,
+            "top": 192,
+            "width": 380,
+            "height": 24,
+            "caption": "Ready...",
+            "fontSize": 11,
+            "fontColor": "clGreen",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    pnlHeader: TPanel;\n    lblTitle: TLabel;\n    lblPrompt: TLabel;\n    Edit1: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnGreetClick(Sender: TObject);\nbegin\n  lblGreeting.Caption := 'Sawubona, ' + Edit1.Text + '!';\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Object Inspector pane clicked",
+          "assertions": [
+            {
+              "comp": "@session",
+              "prop": "paneClicks",
+              "op": "contains",
+              "value": "pane-inspector"
+            }
+          ],
+          "feedback": "Click the Object Inspector pane (left side, below Structure)."
+        }
+      ]
+    },
+    {
+      "id": "a1-t2",
+      "code": "T2",
+      "order": 2,
+      "part": "Part A • Pane Scavenger Hunt",
+      "tier": "easy",
+      "points": 10,
+      "title": "Find the Structure Pane",
+      "targetPane": "pane-structure",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-structure"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Click the Structure Pane (top-left) to inspect the parent-child component tree inside pnlHeader: TPanel.",
+      "desc": "Click the Structure Pane (top-left) to inspect the parent-child component tree inside pnlHeader: TPanel.",
+      "hintQuiz": {
+        "question": "Which IDE pane displays the live parent-child tree showing that lblTitle is inside pnlHeader?",
+        "optionA": "The Unit1.dfm text tab in the center workspace.",
+        "optionB": "The Structure Pane in the top-left corner above the Object Inspector.",
+        "correct": "B",
+        "explain": "Spot on! The Structure Pane shows component nesting (such as TLabel inside TPanel) so you never lose hidden controls."
+      },
+      "successMsg": "Great navigation! You located the Structure Pane.",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grade 10 IT Welcome",
+          "left": 16,
+          "top": 8,
+          "width": 440,
+          "height": 304,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TPanel",
+            "name": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 400,
+            "height": 56,
+            "color": "clCream",
+            "fontSize": 11,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTitle",
+            "parent": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 180,
+            "height": 24,
+            "caption": "Welcome Learner",
+            "fontSize": 12,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 16,
+            "top": 96,
+            "width": 112,
+            "height": 20,
+            "caption": "Enter your name:",
+            "fontSize": 10
+          },
+          {
+            "type": "TEdit",
+            "name": "Edit1",
+            "left": 136,
+            "top": 92,
+            "width": 176,
+            "height": 24,
+            "text": "Thabo",
+            "fontSize": 10
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 136,
+            "top": 136,
+            "width": 120,
+            "height": 32,
+            "caption": "Greet Learner",
+            "fontSize": 10,
+            "fontBold": true,
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 16,
+            "top": 192,
+            "width": 380,
+            "height": 24,
+            "caption": "Ready...",
+            "fontSize": 11,
+            "fontColor": "clGreen",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    pnlHeader: TPanel;\n    lblTitle: TLabel;\n    lblPrompt: TLabel;\n    Edit1: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnGreetClick(Sender: TObject);\nbegin\n  lblGreeting.Caption := 'Sawubona, ' + Edit1.Text + '!';\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Structure pane clicked",
+          "assertions": [
+            {
+              "comp": "@session",
+              "prop": "paneClicks",
+              "op": "contains",
+              "value": "pane-structure"
+            }
+          ],
+          "feedback": "Click the Structure pane (top-left)."
+        }
+      ]
+    },
+    {
+      "id": "a1-t3",
+      "code": "T3",
+      "order": 3,
+      "part": "Part A • Pane Scavenger Hunt",
+      "tier": "easy",
+      "points": 10,
+      "title": "Find the Tool Palette",
+      "targetPane": "pane-palette",
+      "autoCheck": true,
+      "mapPrompt": "Locate the Tool Palette (right) and search or click TBitBtn or TRichEdit to inspect VCL controls.",
+      "desc": "Locate the Tool Palette (right) and search or click TBitBtn or TRichEdit to inspect VCL controls.",
+      "hintQuiz": {
+        "question": "Where do you find VCL components like TBitBtn (Additional) and TRichEdit (Win32) to place onto a form?",
+        "optionA": "In the searchable Tool Palette docked on the right side of the IDE.",
+        "optionB": "Inside the Structure Pane tree at the top-left.",
+        "correct": "A",
+        "explain": "Yes! The Tool Palette groups VCL components into categories like Standard, Additional, Win32, and Samples."
+      },
+      "successMsg": "Tool Palette located! Components are grouped into Standard, Additional, Win32 and Samples.",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grade 10 IT Welcome",
+          "left": 16,
+          "top": 8,
+          "width": 440,
+          "height": 304,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TPanel",
+            "name": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 400,
+            "height": 56,
+            "color": "clCream",
+            "fontSize": 11,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTitle",
+            "parent": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 180,
+            "height": 24,
+            "caption": "Welcome Learner",
+            "fontSize": 12,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 16,
+            "top": 96,
+            "width": 112,
+            "height": 20,
+            "caption": "Enter your name:",
+            "fontSize": 10
+          },
+          {
+            "type": "TEdit",
+            "name": "Edit1",
+            "left": 136,
+            "top": 92,
+            "width": 176,
+            "height": 24,
+            "text": "Thabo",
+            "fontSize": 10
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 136,
+            "top": 136,
+            "width": 120,
+            "height": 32,
+            "caption": "Greet Learner",
+            "fontSize": 10,
+            "fontBold": true,
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 16,
+            "top": 192,
+            "width": 380,
+            "height": 24,
+            "caption": "Ready...",
+            "fontSize": 11,
+            "fontColor": "clGreen",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    pnlHeader: TPanel;\n    lblTitle: TLabel;\n    lblPrompt: TLabel;\n    Edit1: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnGreetClick(Sender: TObject);\nbegin\n  lblGreeting.Caption := 'Sawubona, ' + Edit1.Text + '!';\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "TBitBtn or TRichEdit selected in the palette",
+          "assertions": [
+            {
+              "comp": "@session",
+              "prop": "paletteArmed",
+              "op": "regex",
+              "value": "TBitBtn|TRichEdit"
+            }
+          ],
+          "feedback": "Click TBitBtn (Additional) or TRichEdit (Win32) in the Tool Palette."
+        }
+      ]
+    },
+    {
+      "id": "a1-t4",
+      "code": "T4",
+      "order": 4,
+      "part": "Part A • Pane Scavenger Hunt",
+      "tier": "easy",
+      "points": 10,
+      "title": "Open the DFM tab",
+      "targetPane": "pane-dfm",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-dfm"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Click the Unit1.dfm tab in the center workspace to inspect the serialized form text (object frmMain: TfrmMain).",
+      "desc": "Click the Unit1.dfm tab in the center workspace to inspect the serialized form text (object frmMain: TfrmMain).",
+      "hintQuiz": {
+        "question": "Which workspace tab stores the serialized design-time layout, coordinates, and properties of your form?",
+        "optionA": "Unit1.pas (the Object Pascal source code unit).",
+        "optionB": "Unit1.dfm (the Delphi Form file tab).",
+        "correct": "B",
+        "explain": "Well done! Unit1.dfm stores every component's position (Left, Top) and properties in text format."
+      },
+      "successMsg": "Great navigation! Unit1.dfm stores every component's position and properties as text.",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grade 10 IT Welcome",
+          "left": 16,
+          "top": 8,
+          "width": 440,
+          "height": 304,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TPanel",
+            "name": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 400,
+            "height": 56,
+            "color": "clCream",
+            "fontSize": 11,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTitle",
+            "parent": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 180,
+            "height": 24,
+            "caption": "Welcome Learner",
+            "fontSize": 12,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 16,
+            "top": 96,
+            "width": 112,
+            "height": 20,
+            "caption": "Enter your name:",
+            "fontSize": 10
+          },
+          {
+            "type": "TEdit",
+            "name": "Edit1",
+            "left": 136,
+            "top": 92,
+            "width": 176,
+            "height": 24,
+            "text": "Thabo",
+            "fontSize": 10
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 136,
+            "top": 136,
+            "width": 120,
+            "height": 32,
+            "caption": "Greet Learner",
+            "fontSize": 10,
+            "fontBold": true,
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 16,
+            "top": 192,
+            "width": 380,
+            "height": 24,
+            "caption": "Ready...",
+            "fontSize": 11,
+            "fontColor": "clGreen",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    pnlHeader: TPanel;\n    lblTitle: TLabel;\n    lblPrompt: TLabel;\n    Edit1: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnGreetClick(Sender: TObject);\nbegin\n  lblGreeting.Caption := 'Sawubona, ' + Edit1.Text + '!';\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "DFM tab opened",
+          "assertions": [
+            {
+              "comp": "@session",
+              "prop": "paneClicks",
+              "op": "contains",
+              "value": "pane-dfm"
+            }
+          ],
+          "feedback": "Click the Unit1.dfm tab under the editor."
+        }
+      ]
+    },
+    {
+      "id": "a1-t5",
+      "code": "T5",
+      "order": 5,
+      "part": "Part B • Design vs. Code vs. DFM Triangulation",
+      "tier": "medium",
+      "points": 10,
+      "title": "Rename Edit1 to edtName",
+      "targetPane": "pane-inspector",
+      "autoCheck": true,
+      "mapPrompt": "Select Edit1 (in Design or Structure), then use the Object Inspector to rename its Name property to edtName (Hungarian prefix).",
+      "desc": "Select Edit1 (in Design or Structure), then use the Object Inspector to rename its Name property to edtName (Hungarian prefix).",
+      "hintQuiz": {
+        "question": "Why must Grade 10 IT learners rename Edit1 to edtName in the Object Inspector rather than only typing it in code?",
+        "optionA": "Renaming Name in the Object Inspector updates the Form, DFM, and Unit1.pas declarations together.",
+        "optionB": "Delphi automatically guesses component prefixes when you press F9.",
+        "correct": "A",
+        "explain": "Exactly! Changing Name in the Object Inspector keeps Unit1.dfm and Unit1.pas synchronized."
+      },
+      "successMsg": "Edit1 renamed to edtName! Check Unit1.pas and Unit1.dfm — both were updated automatically.",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grade 10 IT Welcome",
+          "left": 16,
+          "top": 8,
+          "width": 440,
+          "height": 304,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TPanel",
+            "name": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 400,
+            "height": 56,
+            "color": "clCream",
+            "fontSize": 11,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTitle",
+            "parent": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 180,
+            "height": 24,
+            "caption": "Welcome Learner",
+            "fontSize": 12,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 16,
+            "top": 96,
+            "width": 112,
+            "height": 20,
+            "caption": "Enter your name:",
+            "fontSize": 10
+          },
+          {
+            "type": "TEdit",
+            "name": "Edit1",
+            "left": 136,
+            "top": 92,
+            "width": 176,
+            "height": 24,
+            "text": "Thabo",
+            "fontSize": 10
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 136,
+            "top": 136,
+            "width": 120,
+            "height": 32,
+            "caption": "Greet Learner",
+            "fontSize": 10,
+            "fontBold": true,
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 16,
+            "top": 192,
+            "width": 380,
+            "height": 24,
+            "caption": "Ready...",
+            "fontSize": 11,
+            "fontColor": "clGreen",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    pnlHeader: TPanel;\n    lblTitle: TLabel;\n    lblPrompt: TLabel;\n    Edit1: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnGreetClick(Sender: TObject);\nbegin\n  lblGreeting.Caption := 'Sawubona, ' + Edit1.Text + '!';\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Edit1 is now edtName",
+          "assertions": [
+            {
+              "comp": "edtName",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TEdit"
+            }
+          ],
+          "feedback": "Select Edit1 and change its Name property to edtName in the Object Inspector."
+        }
+      ]
+    },
+    {
+      "id": "a1-t6",
+      "code": "T6",
+      "order": 6,
+      "part": "Part B • Design vs. Code vs. DFM Triangulation",
+      "tier": "medium",
+      "points": 10,
+      "title": "Code view and Run",
+      "targetPane": "pane-code",
+      "autoCheck": true,
+      "mapPrompt": "Switch to Unit1.pas (click the tab or press F12) to verify edtName.Text was refactored automatically, then click Run (F9).",
+      "desc": "Switch to Unit1.pas (click the tab or press F12) to verify edtName.Text was refactored automatically, then click Run (F9).",
+      "hintQuiz": {
+        "question": "Which keyboard shortcut toggles directly between the Form Designer and Unit1.pas Code Editor in Delphi 2010?",
+        "optionA": "F12 toggles Form/Unit view, and F9 runs the application.",
+        "optionB": "F11 runs the application and closes the Object Inspector.",
+        "correct": "A",
+        "explain": "Correct! F12 flips between Design and Code, while F9 compiles and launches your program."
+      },
+      "successMsg": "Code verified and program run! The rename flowed through Design, DFM and Unit1.pas.",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grade 10 IT Welcome",
+          "left": 16,
+          "top": 8,
+          "width": 440,
+          "height": 304,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TPanel",
+            "name": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 400,
+            "height": 56,
+            "color": "clCream",
+            "fontSize": 11,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTitle",
+            "parent": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 180,
+            "height": 24,
+            "caption": "Welcome Learner",
+            "fontSize": 12,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 16,
+            "top": 96,
+            "width": 112,
+            "height": 20,
+            "caption": "Enter your name:",
+            "fontSize": 10
+          },
+          {
+            "type": "TEdit",
+            "name": "edtName",
+            "left": 136,
+            "top": 92,
+            "width": 176,
+            "height": 24,
+            "text": "Thabo",
+            "fontSize": 10
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 136,
+            "top": 136,
+            "width": 120,
+            "height": 32,
+            "caption": "Greet Learner",
+            "fontSize": 10,
+            "fontBold": true,
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 16,
+            "top": 192,
+            "width": 380,
+            "height": 24,
+            "caption": "Ready...",
+            "fontSize": 11,
+            "fontColor": "clGreen",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    pnlHeader: TPanel;\n    lblTitle: TLabel;\n    lblPrompt: TLabel;\n    edtName: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnGreetClick(Sender: TObject);\nbegin\n  lblGreeting.Caption := 'Sawubona, ' + edtName.Text + '!';\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Viewed Unit1.pas, code refactored, and ran the project",
+          "assertions": [
+            {
+              "comp": "@session",
+              "prop": "tabsVisited",
+              "op": "contains",
+              "value": "code"
+            },
+            {
+              "comp": "@unit",
+              "prop": "text",
+              "op": "contains",
+              "value": "edtName.Text"
+            },
+            {
+              "comp": "@session",
+              "prop": "ran",
+              "op": "equals",
+              "value": true
+            }
+          ],
+          "feedback": "Open the Code tab (F12), check edtName.Text in the handler, then press Run (F9)."
+        }
+      ]
+    },
+    {
+      "id": "a1-t7",
+      "code": "T7",
+      "order": 7,
+      "part": "Part C • Visual Action → Pascal Mirror Checkpoints",
+      "tier": "medium",
+      "points": 10,
+      "title": "Mirror: Caption and Font.Size",
+      "targetPane": "pane-inspector",
+      "autoCheck": true,
+      "mapPrompt": "Select lblTitle and set Caption to Grade 10 IT Portal and Font.Size to 14 in the Object Inspector.",
+      "desc": "Select lblTitle and set Caption to Grade 10 IT Portal and Font.Size to 14 in the Object Inspector.",
+      "hintQuiz": {
+        "question": "What runtime Object Pascal statements mirror setting lblTitle Caption and Font.Size in the Object Inspector?",
+        "optionA": "lblTitle.Caption := 'Grade 10 IT Portal'; and lblTitle.Font.Size := 14;",
+        "optionB": "lblTitle.Text = 'Grade 10 IT Portal' and lblTitle.Size = 14",
+        "correct": "A",
+        "explain": "Spot on! TLabel uses .Caption (not .Text) and Object Pascal uses := for assignment."
+      },
+      "successMsg": "Both lblTitle.Caption and lblTitle.Font.Size mirrored into Object Pascal!",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grade 10 IT Welcome",
+          "left": 16,
+          "top": 8,
+          "width": 440,
+          "height": 304,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TPanel",
+            "name": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 400,
+            "height": 56,
+            "color": "clCream",
+            "fontSize": 11,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTitle",
+            "parent": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 180,
+            "height": 24,
+            "caption": "Welcome Learner",
+            "fontSize": 12,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 16,
+            "top": 96,
+            "width": 112,
+            "height": 20,
+            "caption": "Enter your name:",
+            "fontSize": 10
+          },
+          {
+            "type": "TEdit",
+            "name": "edtName",
+            "left": 136,
+            "top": 92,
+            "width": 176,
+            "height": 24,
+            "text": "Thabo",
+            "fontSize": 10
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 136,
+            "top": 136,
+            "width": 120,
+            "height": 32,
+            "caption": "Greet Learner",
+            "fontSize": 10,
+            "fontBold": true,
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 16,
+            "top": 192,
+            "width": 380,
+            "height": 24,
+            "caption": "Ready...",
+            "fontSize": 11,
+            "fontColor": "clGreen",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    pnlHeader: TPanel;\n    lblTitle: TLabel;\n    lblPrompt: TLabel;\n    edtName: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnGreetClick(Sender: TObject);\nbegin\n  lblGreeting.Caption := 'Sawubona, ' + edtName.Text + '!';\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "lblTitle caption and font size set",
+          "assertions": [
+            {
+              "comp": "lblTitle",
+              "prop": "Caption",
+              "op": "equalsIgnoreCase",
+              "value": "Grade 10 IT Portal"
+            },
+            {
+              "comp": "lblTitle",
+              "prop": "FontSize",
+              "op": "equals",
+              "value": 14
+            }
+          ],
+          "feedback": "lblTitle needs Caption = 'Grade 10 IT Portal' and Font.Size = 14."
+        }
+      ]
+    },
+    {
+      "id": "a1-t8",
+      "code": "T8",
+      "order": 8,
+      "part": "Part C • Visual Action → Pascal Mirror Checkpoints",
+      "tier": "medium",
+      "points": 10,
+      "title": "Mirror: form Color",
+      "targetPane": "pane-inspector",
+      "autoCheck": true,
+      "completionQuiz": true,
+      "mapPrompt": "Select frmMain and change its Color property to clSkyBlue in the Object Inspector to complete the final checkpoint!",
+      "desc": "Select frmMain and change its Color property to clSkyBlue in the Object Inspector to complete the final checkpoint!",
+      "hintQuiz": {
+        "question": "Final Checkpoint: Which Object Pascal statement matches changing frmMain.Color to clSkyBlue?",
+        "optionA": "frmMain.Color := clSkyBlue;",
+        "optionB": "frmMain.Background := \"SkyBlue\";",
+        "correct": "A",
+        "explain": "Brilliant! Delphi VCL uses the .Color property with built-in color constants like clSkyBlue."
+      },
+      "successMsg": "Activity 1 Complete! You mastered IDE navigation, triangulation, and Pascal mirroring.",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grade 10 IT Welcome",
+          "left": 16,
+          "top": 8,
+          "width": 440,
+          "height": 304,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TPanel",
+            "name": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 400,
+            "height": 56,
+            "color": "clCream",
+            "fontSize": 11,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTitle",
+            "parent": "pnlHeader",
+            "left": 16,
+            "top": 16,
+            "width": 180,
+            "height": 24,
+            "caption": "Grade 10 IT Portal",
+            "fontSize": 14,
+            "fontColor": "clNavy",
+            "fontBold": true
+          },
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 16,
+            "top": 96,
+            "width": 112,
+            "height": 20,
+            "caption": "Enter your name:",
+            "fontSize": 10
+          },
+          {
+            "type": "TEdit",
+            "name": "edtName",
+            "left": 136,
+            "top": 92,
+            "width": 176,
+            "height": 24,
+            "text": "Thabo",
+            "fontSize": 10
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 136,
+            "top": 136,
+            "width": 120,
+            "height": 32,
+            "caption": "Greet Learner",
+            "fontSize": 10,
+            "fontBold": true,
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 16,
+            "top": 192,
+            "width": 380,
+            "height": 24,
+            "caption": "Ready...",
+            "fontSize": 11,
+            "fontColor": "clGreen",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    pnlHeader: TPanel;\n    lblTitle: TLabel;\n    lblPrompt: TLabel;\n    edtName: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnGreetClick(Sender: TObject);\nbegin\n  lblGreeting.Caption := 'Sawubona, ' + edtName.Text + '!';\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "frmMain.Color is clSkyBlue",
+          "assertions": [
+            {
+              "comp": "frmMain",
+              "prop": "Color",
+              "op": "equals",
+              "value": "clSkyBlue"
+            }
+          ],
+          "feedback": "Select the form (click an empty area) and set Color to clSkyBlue."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "taskId": "a2-t1",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "rgpStream is a TRadioGroup with the three streams",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "rgpStream",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TRadioGroup"
+        },
+        {
+          "comp": "rgpStream",
+          "prop": "Caption",
+          "op": "equalsIgnoreCase",
+          "value": "Subject Stream"
+        },
+        {
+          "comp": "rgpStream",
+          "prop": "Items.Text",
+          "op": "equalsIgnoreCase",
+          "value": "IT\nCAT\nEGD"
+        }
+      ]
+    }
+  ]
+}

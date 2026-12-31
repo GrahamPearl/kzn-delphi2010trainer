@@ -1,0 +1,369 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "g10-easy",
+  "grade": 10,
+  "curriculum": "CAPS",
+  "title": "Grade 10 IT – Easy (Foundational)",
+  "tasks": [
+    {
+      "id": "e1-rename-caption",
+      "code": "E1",
+      "order": 1,
+      "tier": "easy",
+      "points": 5,
+      "title": "IDE Basics — Rename & Caption",
+      "targetPane": "pane-design",
+      "mapPrompt": "Place a TLabel and a TButton from the Tool Palette, then set Name and Caption in the Object Inspector.",
+      "desc": "Add a TLabel named lblTitle with Caption \"Grade 10 IT\" and a TButton named btnGreet with Caption \"Greet\".",
+      "hints": [
+        "Click TLabel in the Tool Palette (right) and click on the Form, then set Name = lblTitle and Caption = Grade 10 IT in the Object Inspector.",
+        "Add a TButton, set Name = btnGreet and Caption = Greet in the Object Inspector."
+      ],
+      "hint": "Click TLabel in the Tool Palette (right) and click on the Form, then set Name = lblTitle and Caption = Grade 10 IT in the Object Inspector. Add a TButton, set Name = btnGreet and Caption = Greet in the Object Inspector.",
+      "successMsg": "E1 Complete! You placed and configured VCL components in the Object Inspector.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Easy E1 — IDE Basics",
+          "left": 16,
+          "top": 8,
+          "width": 500,
+          "height": 320,
+          "color": "clBtnFace"
+        },
+        "components": [],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\n\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "lblTitle is a TLabel captioned 'Grade 10 IT'",
+          "assertions": [
+            {
+              "comp": "lblTitle",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TLabel"
+            },
+            {
+              "comp": "lblTitle",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "Grade 10 IT"
+            }
+          ],
+          "feedback": "Create a TLabel with Name = lblTitle and Caption = Grade 10 IT."
+        },
+        {
+          "id": "pub-2",
+          "name": "btnGreet is a TButton captioned 'Greet'",
+          "assertions": [
+            {
+              "comp": "btnGreet",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TButton"
+            },
+            {
+              "comp": "btnGreet",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "Greet"
+            }
+          ],
+          "feedback": "Create a TButton with Name = btnGreet and Caption = Greet."
+        }
+      ]
+    },
+    {
+      "id": "e2-first-showmessage",
+      "code": "E2",
+      "order": 2,
+      "tier": "easy",
+      "points": 5,
+      "title": "First ShowMessage",
+      "targetPane": "pane-code",
+      "mapPrompt": "Double-click btnAlert to jump to btnAlertClick in Unit1.pas.",
+      "desc": "Double-click btnAlert (or open its OnClick event) and write ShowMessage('Welcome to Grade 10 IT!'); inside begin...end.",
+      "hints": [
+        "Double-click btnAlert on the Form to jump straight to TForm1.btnAlertClick.",
+        "Inside begin ... end;, type: ShowMessage('Welcome to Grade 10 IT!'); and press Run (F9) to test."
+      ],
+      "hint": "Double-click btnAlert on the Form to jump straight to TForm1.btnAlertClick. Inside begin ... end;, type: ShowMessage('Welcome to Grade 10 IT!'); and press Run (F9) to test.",
+      "successMsg": "E2 Complete! Your ShowMessage dialog executed cleanly.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Easy E2 — ShowMessage",
+          "left": 16,
+          "top": 8,
+          "width": 500,
+          "height": 320,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TButton",
+            "name": "btnAlert",
+            "left": 40,
+            "top": 40,
+            "width": 120,
+            "height": 30,
+            "caption": "Show Welcome",
+            "events": {
+              "OnClick": "btnAlertClick"
+            }
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    btnAlert: TButton;\n    procedure btnAlertClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnAlertClick(Sender: TObject);\nbegin\n  \nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Clicking btnAlert shows the welcome message",
+          "trigger": "btnAlertClick",
+          "assertions": [
+            {
+              "comp": "@messages",
+              "prop": "first",
+              "op": "contains",
+              "value": "Welcome to Grade 10 IT!"
+            }
+          ],
+          "feedback": "Expected ShowMessage('Welcome to Grade 10 IT!') when btnAlert is clicked."
+        }
+      ]
+    },
+    {
+      "id": "e3-label-caption",
+      "code": "E3",
+      "order": 3,
+      "tier": "easy",
+      "points": 5,
+      "title": "Label Caption Update",
+      "targetPane": "pane-code",
+      "mapPrompt": "Open btnSetTextClick and assign lblOutput.Caption with :=",
+      "desc": "In btnSetTextClick, update lblOutput.Caption to 'Delphi 2010 Ready'.",
+      "hints": [
+        "Use the assignment operator := (colon + equals) in Delphi: lblOutput.Caption := 'Delphi 2010 Ready';"
+      ],
+      "hint": "Use the assignment operator := (colon + equals) in Delphi: lblOutput.Caption := 'Delphi 2010 Ready';",
+      "successMsg": "E3 Complete! lblOutput.Caption updated via := assignment.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Easy E3 — Label Caption",
+          "left": 16,
+          "top": 8,
+          "width": 500,
+          "height": 320,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TLabel",
+            "name": "lblOutput",
+            "left": 32,
+            "top": 40,
+            "width": 200,
+            "height": 22,
+            "caption": "Waiting...",
+            "fontBold": true
+          },
+          {
+            "type": "TButton",
+            "name": "btnSetText",
+            "left": 32,
+            "top": 72,
+            "width": 112,
+            "height": 28,
+            "caption": "Set Caption",
+            "events": {
+              "OnClick": "btnSetTextClick"
+            }
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    lblOutput: TLabel;\n    btnSetText: TButton;\n    procedure btnSetTextClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnSetTextClick(Sender: TObject);\nbegin\n  \nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Caption becomes 'Delphi 2010 Ready'",
+          "trigger": "btnSetTextClick",
+          "assertions": [
+            {
+              "comp": "lblOutput",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "Delphi 2010 Ready"
+            }
+          ],
+          "feedback": "Expected lblOutput.Caption to be 'Delphi 2010 Ready'."
+        }
+      ]
+    },
+    {
+      "id": "e4-fix-syntax",
+      "code": "E4",
+      "order": 4,
+      "tier": "easy",
+      "points": 5,
+      "title": "Fix the Syntax Slip",
+      "targetPane": "pane-code",
+      "mapPrompt": "Fix the compile errors in btnFixClick, then press Run (F9).",
+      "desc": "The starter code in btnFixClick has Delphi syntax errors (= instead of :=, missing quotes, or missing semicolon). Fix and run it!",
+      "hints": [
+        "Check line 1: assignment uses := not =, and string text needs single quotes '...'.",
+        "Check line 2: ShowMessage needs single quotes around the text and ends with a semicolon ;."
+      ],
+      "hint": "Check line 1: assignment uses := not =, and string text needs single quotes '...'. Check line 2: ShowMessage needs single quotes around the text and ends with a semicolon ;.",
+      "successMsg": "E4 Complete! You spotted and fixed the Delphi syntax slips.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Easy E4 — Fix Syntax Slip",
+          "left": 16,
+          "top": 8,
+          "width": 500,
+          "height": 320,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TLabel",
+            "name": "lblStatus",
+            "left": 32,
+            "top": 40,
+            "width": 200,
+            "height": 20,
+            "caption": "Broken code"
+          },
+          {
+            "type": "TButton",
+            "name": "btnFix",
+            "left": 32,
+            "top": 72,
+            "width": 120,
+            "height": 28,
+            "caption": "Run Fixed Code",
+            "events": {
+              "OnClick": "btnFixClick"
+            }
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    lblStatus: TLabel;\n    btnFix: TButton;\n    procedure btnFixClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnFixClick(Sender: TObject);\nbegin\n  lblStatus.Caption = Fixed;\n  ShowMessage(Syntax repaired)\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "lblStatus.Caption becomes 'Fixed'",
+          "trigger": "btnFixClick",
+          "assertions": [
+            {
+              "comp": "lblStatus",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "Fixed"
+            }
+          ],
+          "feedback": "Set lblStatus.Caption := 'Fixed'; inside btnFixClick."
+        },
+        {
+          "id": "pub-2",
+          "name": "ShowMessage says 'Syntax repaired'",
+          "trigger": "btnFixClick",
+          "assertions": [
+            {
+              "comp": "@messages",
+              "prop": "first",
+              "op": "equals",
+              "value": "Syntax repaired"
+            }
+          ],
+          "feedback": "Call ShowMessage('Syntax repaired'); inside btnFixClick."
+        }
+      ]
+    },
+    {
+      "id": "e5-variable-swap",
+      "code": "E5",
+      "order": 5,
+      "tier": "easy",
+      "points": 5,
+      "title": "Two-Variable Swap",
+      "targetPane": "pane-code",
+      "mapPrompt": "Finish btnSwapClick: swap iA and iB through iTemp, then show both values.",
+      "desc": "In btnSwapClick, swap iA (10) and iB (25) using iTemp, then set lblSwap.Caption to show the swapped values (e.g. 'A=25, B=10').",
+      "hints": [
+        "Declare var iA, iB, iTemp: Integer; and set iA := 10; iB := 25; before swapping.",
+        "Swap with: iTemp := iA; iA := iB; iB := iTemp; then use IntToStr(iA) and IntToStr(iB)."
+      ],
+      "hint": "Declare var iA, iB, iTemp: Integer; and set iA := 10; iB := 25; before swapping. Swap with: iTemp := iA; iA := iB; iB := iTemp; then use IntToStr(iA) and IntToStr(iB).",
+      "successMsg": "E5 Complete! Two-variable swap with iTemp succeeded.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Easy E5 — Variable Swap",
+          "left": 16,
+          "top": 8,
+          "width": 500,
+          "height": 320,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TLabel",
+            "name": "lblSwap",
+            "left": 32,
+            "top": 40,
+            "width": 220,
+            "height": 22,
+            "caption": "A=10, B=25",
+            "fontBold": true
+          },
+          {
+            "type": "TButton",
+            "name": "btnSwap",
+            "left": 32,
+            "top": 72,
+            "width": 112,
+            "height": 28,
+            "caption": "Swap A & B",
+            "events": {
+              "OnClick": "btnSwapClick"
+            }
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    lblSwap: TLabel;\n    btnSwap: TButton;\n    procedure btnSwapClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnSwapClick(Sender: TObject);\nvar\n  iA, iB, iTemp: Integer;\nbegin\n  iA := 10;\n  iB := 25;\n  \nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Caption shows A=25 and B=10",
+          "trigger": "btnSwapClick",
+          "assertions": [
+            {
+              "comp": "lblSwap",
+              "prop": "Caption",
+              "op": "regex",
+              "value": "25"
+            },
+            {
+              "comp": "lblSwap",
+              "prop": "Caption",
+              "op": "regex",
+              "value": "10"
+            },
+            {
+              "comp": "lblSwap",
+              "prop": "Caption",
+              "op": "notEquals",
+              "value": "A=10, B=25"
+            }
+          ],
+          "feedback": "Swap iA and iB using iTemp and update lblSwap.Caption so A becomes 25 and B becomes 10."
+        }
+      ]
+    }
+  ]
+}

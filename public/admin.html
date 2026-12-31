@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin &amp; District – Delphi INFT Platform</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <!-- Mount hook: js/pages/admin-ui.js. Sections marked data-role="admin" are hidden for district officers. -->
+  <header class="app-bar">
+    <h1 id="page-title">District &amp; Admin overview</h1><span class="spacer"></span>
+    <span class="who" id="who"></span>
+    <button type="button" id="btn-logout">Sign out</button>
+  </header>
+  <main class="page" id="admin-root" data-page="admin">
+    <p class="msg error" id="load-error" role="alert" hidden></p>
+
+    <section class="kpis" aria-label="Key figures" id="kpis"></section>
+
+    <section class="panel" aria-labelledby="h-filter">
+      <header id="h-filter">Filters</header>
+      <div class="body">
+        <div class="row">
+          <div class="field"><label for="f-school">School</label><select id="f-school"></select></div>
+          <div class="field"><label for="f-teacher">Teacher</label><select id="f-teacher"></select></div>
+          <div class="field"><label for="f-module">Module</label><select id="f-module"></select></div>
+          <button type="button" id="btn-export">Export filtered results CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-schools">
+      <header id="h-schools">Schools</header>
+      <div class="body"><div class="table-wrap"><table>
+        <thead><tr><th>School</th><th class="num">Teachers</th><th class="num">Classes</th><th class="num">Learners</th><th class="num">Learners with work</th><th class="num">Submissions</th><th>Avg submitted score</th></tr></thead>
+        <tbody id="school-body"></tbody>
+      </table></div></div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-tasks">
+      <header id="h-tasks">Tasks &amp; misconceptions</header>
+      <div class="body">
+        <div class="table-wrap"><table>
+          <thead><tr><th>Task</th><th class="num">Submissions</th><th>Avg submitted score</th></tr></thead>
+          <tbody id="task-body"></tbody>
+        </table></div>
+        <h3>Most frequent error codes (re-teach list)</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Code</th><th class="num">Submissions affected</th></tr></thead>
+          <tbody id="error-body"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="panel" data-role="admin" aria-labelledby="h-manage" hidden>
+      <header id="h-manage">Schools &amp; teacher accounts (admin)</header>
+      <div class="body">
+        <form class="row" id="school-form">
+          <div class="field"><label for="s-id">School id</label><input type="text" id="s-id" required pattern="[a-z0-9-]{2,30}" placeholder="hillcrest"></div>
+          <div class="field"><label for="s-name">School name</label><input type="text" id="s-name" required></div>
+          <div class="field"><label for="s-district">District id</label><input type="text" id="s-district" required placeholder="ilembe"></div>
+          <button type="submit">Save school</button>
+        </form>
+        <form class="row" id="teacher-form">
+          <div class="field"><label for="t-name">Teacher name</label><input type="text" id="t-name" required></div>
+          <div class="field"><label for="t-user">Username</label><input type="text" id="t-user" required placeholder="hillcrest.jdoe"></div>
+          <div class="field"><label for="t-school">School</label><select id="t-school" required></select></div>
+          <button type="submit" class="primary">Create teacher</button>
+        </form>
+        <div id="manage-out" role="status"></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Teacher</th><th>Username</th><th>School</th><th>Status</th><th></th></tr></thead>
+          <tbody id="teacher-body"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="panel" data-role="admin" aria-labelledby="h-resets" hidden>
+      <header id="h-resets">Password-reset requests</header>
+      <div class="body">
+        <p class="muted">Learner requests are approved by their teacher. <b>Teacher/staff requests wait here for you.</b> Approved requests are processed on your computer with
+          <code>node scripts/process-reset-requests.mjs --apply</code>, which issues temporary passwords and writes a sheet for you to give to the teacher.</p>
+        <p class="msg" id="resets-msg" role="status" hidden></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Person</th><th>Username</th><th>Type</th><th>Asked</th><th>Note</th><th>Status</th><th></th></tr></thead>
+          <tbody id="resets-body"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="panel" data-role="admin" aria-labelledby="h-retention" hidden>
+      <header id="h-retention">Retention (how long records are kept)</header>
+      <form class="body" id="retention-form">
+        <div class="row">
+          <div class="field"><label for="ret-marks">Marks, progress records and statistics (days)</label><input type="number" id="ret-marks" min="30" max="365" step="1" required></div>
+          <button type="submit">Save</button>
+        </div>
+        <p class="muted">Applies to records created from now on. Learner <b>code and history</b> are always kept <b>7 days</b>; a teacher can pin one review for moderation for at most <b>183 days</b>. Teachers can export the marksheet before records expire.</p>
+        <p class="msg" id="retention-msg" role="status" hidden></p>
+      </form>
+    </section>
+
+    <section class="panel" data-role="admin" aria-labelledby="h-audit" hidden>
+      <header id="h-audit">Audit log (latest 25)</header>
+      <div class="body"><div class="table-wrap"><table>
+        <thead><tr><th>When</th><th>Action</th><th>Actor</th><th>Details</th></tr></thead>
+        <tbody id="audit-body"></tbody>
+      </table></div></div>
+    </section>
+  </main>
+  <script type="module" src="js/pages/admin-ui.js"></script>
+</body>
+</html>

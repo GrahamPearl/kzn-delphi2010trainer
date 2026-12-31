@@ -1,0 +1,36 @@
+{
+  "taskId": "a2-t6",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "TabOrder 0,1,2,3 on the four inputs",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "rgpStream",
+          "prop": "TabOrder",
+          "op": "equals",
+          "value": 0
+        },
+        {
+          "comp": "sedTickets",
+          "prop": "TabOrder",
+          "op": "equals",
+          "value": 1
+        },
+        {
+          "comp": "chkCheese",
+          "prop": "TabOrder",
+          "op": "equals",
+          "value": 2
+        },
+        {
+          "comp": "chkDrink",
+          "prop": "TabOrder",
+          "op": "equals",
+          "value": 3
+        }
+      ]
+    }
+  ]
+}

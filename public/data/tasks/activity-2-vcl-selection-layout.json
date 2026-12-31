@@ -1,0 +1,1025 @@
+{
+  "schemaVersion": "1.1.0",
+  "moduleId": "activity-2-vcl-selection-layout",
+  "activity": 2,
+  "grade": 10,
+  "curriculum": "CAPS",
+  "guided": true,
+  "cumulative": true,
+  "namingMode": "delphi",
+  "title": "Activity 2 – VCL Selection & Layout Mastery",
+  "tasks": [
+    {
+      "id": "a2-t1",
+      "code": "T1",
+      "order": 1,
+      "part": "Stage 1 • VCL Component Selection",
+      "tier": "easy",
+      "points": 10,
+      "title": "TRadioGroup for one stream",
+      "targetPane": "pane-palette",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-palette",
+          "pane-design",
+          "pane-inspector",
+          "pane-structure"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Scenario: \"Select ONE stream: IT, CAT, or EGD.\" Click TRadioGroup in the Tool Palette (Standard), place it on frmMain, set Name = rgpStream, Caption = Subject Stream, and Items = IT,CAT,EGD.",
+      "desc": "Scenario: \"Select ONE stream: IT, CAT, or EGD.\" Click TRadioGroup in the Tool Palette (Standard), place it on frmMain, set Name = rgpStream, Caption = Subject Stream, and Items = IT,CAT,EGD.",
+      "hintQuiz": {
+        "question": "Why is TRadioGroup better than three separate TCheckBox or TEdit controls for choosing ONE stream (IT, CAT, or EGD)?",
+        "optionA": "TRadioGroup enforces mutually exclusive selection (only one ItemIndex active at a time) inside a single grouped control.",
+        "optionB": "TRadioGroup allows learners to select all three subjects simultaneously.",
+        "correct": "A",
+        "explain": "Spot on! TRadioGroup automatically allows only one option to be selected and exposes .ItemIndex (0, 1, 2) in Object Pascal."
+      },
+      "successMsg": "TRadioGroup for one stream — done!",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Tuckshop Order Designer",
+          "left": 16,
+          "top": 8,
+          "width": 480,
+          "height": 368,
+          "color": "clBtnFace"
+        },
+        "components": [],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "rgpStream is a TRadioGroup with the three streams",
+          "assertions": [
+            {
+              "comp": "rgpStream",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TRadioGroup"
+            },
+            {
+              "comp": "rgpStream",
+              "prop": "Caption",
+              "op": "equalsIgnoreCase",
+              "value": "Subject Stream"
+            },
+            {
+              "comp": "rgpStream",
+              "prop": "Items.Text",
+              "op": "equalsIgnoreCase",
+              "value": "IT\nCAT\nEGD"
+            }
+          ],
+          "feedback": "Place a TRadioGroup named rgpStream with Caption 'Subject Stream' and Items IT,CAT,EGD."
+        }
+      ]
+    },
+    {
+      "id": "a2-t2",
+      "code": "T2",
+      "order": 2,
+      "part": "Stage 1 • VCL Component Selection",
+      "tier": "easy",
+      "points": 10,
+      "title": "TSpinEdit with bounds",
+      "targetPane": "pane-palette",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-palette",
+          "pane-design",
+          "pane-inspector",
+          "pane-structure"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Scenario: \"Pick a ticket quantity strictly between 1 and 20.\" Place a TSpinEdit (Samples) on frmMain, rename it sedTickets, and set MinValue = 1, MaxValue = 20, Value = 2.",
+      "desc": "Scenario: \"Pick a ticket quantity strictly between 1 and 20.\" Place a TSpinEdit (Samples) on frmMain, rename it sedTickets, and set MinValue = 1, MaxValue = 20, Value = 2.",
+      "hintQuiz": {
+        "question": "What runtime error does TSpinEdit prevent compared to using a plain TEdit with StrToInt(edtQty.Text)?",
+        "optionA": "It prevents EConvertError crashes when a user types letters or leaves the input blank, and enforces MinValue..MaxValue bounds.",
+        "optionB": "It automatically converts decimal currency values into strings.",
+        "correct": "A",
+        "explain": "Correct! TSpinEdit guarantees a valid integer .Value between MinValue and MaxValue without crashing."
+      },
+      "successMsg": "TSpinEdit with bounds — done!",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Tuckshop Order Designer",
+          "left": 16,
+          "top": 8,
+          "width": 480,
+          "height": 368,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "name": "rgpStream",
+            "type": "TRadioGroup",
+            "width": 200,
+            "height": 80,
+            "items": [
+              "IT",
+              "CAT",
+              "EGD"
+            ],
+            "itemIndex": 0,
+            "caption": "Subject Stream",
+            "left": 16,
+            "top": 16,
+            "tabOrder": 0
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    rgpStream: TRadioGroup;\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "sedTickets is a TSpinEdit 1..20 with Value 2",
+          "assertions": [
+            {
+              "comp": "sedTickets",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TSpinEdit"
+            },
+            {
+              "comp": "sedTickets",
+              "prop": "MinValue",
+              "op": "equals",
+              "value": 1
+            },
+            {
+              "comp": "sedTickets",
+              "prop": "MaxValue",
+              "op": "equals",
+              "value": 20
+            },
+            {
+              "comp": "sedTickets",
+              "prop": "Value",
+              "op": "equals",
+              "value": 2
+            }
+          ],
+          "feedback": "sedTickets needs MinValue = 1, MaxValue = 20 and Value = 2."
+        }
+      ]
+    },
+    {
+      "id": "a2-t3",
+      "code": "T3",
+      "order": 3,
+      "part": "Stage 1 • VCL Component Selection",
+      "tier": "easy",
+      "points": 10,
+      "title": "TRichEdit for the receipt",
+      "targetPane": "pane-palette",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-palette",
+          "pane-design",
+          "pane-inspector",
+          "pane-structure"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Scenario: \"Display a multi-line tuckshop receipt with aligned columns.\" Place a TRichEdit (Win32) onto frmMain and rename it redReceipt.",
+      "desc": "Scenario: \"Display a multi-line tuckshop receipt with aligned columns.\" Place a TRichEdit (Win32) onto frmMain and rename it redReceipt.",
+      "hintQuiz": {
+        "question": "Which VCL component is the Grade 10 CAPS standard for multi-line formatted output using .Lines.Add() and #9 tab stops?",
+        "optionA": "TRichEdit (from the Win32 category, prefixed with red).",
+        "optionB": "TLabel (single-line static caption control).",
+        "correct": "A",
+        "explain": "Yes! TRichEdit supports multi-line .Lines.Add(...) output and tab-aligned columns in Paper 1 practical exams."
+      },
+      "successMsg": "TRichEdit for the receipt — done!",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Tuckshop Order Designer",
+          "left": 16,
+          "top": 8,
+          "width": 480,
+          "height": 368,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "name": "rgpStream",
+            "type": "TRadioGroup",
+            "width": 200,
+            "height": 80,
+            "items": [
+              "IT",
+              "CAT",
+              "EGD"
+            ],
+            "itemIndex": 0,
+            "caption": "Subject Stream",
+            "left": 16,
+            "top": 16,
+            "tabOrder": 0
+          },
+          {
+            "name": "sedTickets",
+            "type": "TSpinEdit",
+            "width": 96,
+            "height": 24,
+            "value": 2,
+            "minValue": 1,
+            "maxValue": 20,
+            "left": 16,
+            "top": 112,
+            "tabOrder": 1
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    rgpStream: TRadioGroup;\n    sedTickets: TSpinEdit;\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "redReceipt is a TRichEdit",
+          "assertions": [
+            {
+              "comp": "redReceipt",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TRichEdit"
+            }
+          ],
+          "feedback": "Place a TRichEdit from the Win32 page and name it redReceipt."
+        }
+      ]
+    },
+    {
+      "id": "a2-t4",
+      "code": "T4",
+      "order": 4,
+      "part": "Stage 2 • TPanel Grouping & 8×8 Grid",
+      "tier": "medium",
+      "points": 10,
+      "title": "Group check boxes in a TPanel",
+      "targetPane": "pane-structure",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-structure",
+          "pane-palette",
+          "pane-design",
+          "pane-inspector"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Place a TPanel (Standard) named pnlExtras (Caption := ''), then place two TCheckBox controls (chkCheese and chkDrink) inside pnlExtras so they nest under it in the Structure Tree!",
+      "desc": "Place a TPanel (Standard) named pnlExtras (Caption := ''), then place two TCheckBox controls (chkCheese and chkDrink) inside pnlExtras so they nest under it in the Structure Tree!",
+      "hintQuiz": {
+        "question": "How do you make TCheckBox controls become child components of pnlExtras in Delphi 2010?",
+        "optionA": "Place or drag the TCheckBox controls directly inside the bounds of pnlExtras on the Form Designer.",
+        "optionB": "Rename the TPanel to chkPanel in the Code Editor.",
+        "correct": "A",
+        "explain": "Exactly! Placing controls inside a TPanel makes the panel their Parent, shown as nested nodes in the Structure Tree."
+      },
+      "successMsg": "Group check boxes in a TPanel — done!",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Tuckshop Order Designer",
+          "left": 16,
+          "top": 8,
+          "width": 480,
+          "height": 368,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "name": "rgpStream",
+            "type": "TRadioGroup",
+            "width": 200,
+            "height": 80,
+            "items": [
+              "IT",
+              "CAT",
+              "EGD"
+            ],
+            "itemIndex": 0,
+            "caption": "Subject Stream",
+            "left": 16,
+            "top": 16,
+            "tabOrder": 0
+          },
+          {
+            "name": "sedTickets",
+            "type": "TSpinEdit",
+            "width": 96,
+            "height": 24,
+            "value": 2,
+            "minValue": 1,
+            "maxValue": 20,
+            "left": 16,
+            "top": 112,
+            "tabOrder": 1
+          },
+          {
+            "name": "redReceipt",
+            "type": "TRichEdit",
+            "width": 200,
+            "height": 96,
+            "lines": [
+              "Item\tQty\tTotal",
+              "------------------------"
+            ],
+            "left": 16,
+            "top": 152,
+            "tabOrder": 2
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    rgpStream: TRadioGroup;\n    sedTickets: TSpinEdit;\n    redReceipt: TRichEdit;\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "pnlExtras contains chkCheese and chkDrink",
+          "assertions": [
+            {
+              "comp": "pnlExtras",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TPanel"
+            },
+            {
+              "comp": "chkCheese",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TCheckBox"
+            },
+            {
+              "comp": "chkCheese",
+              "prop": "Parent",
+              "op": "equals",
+              "value": "pnlExtras"
+            },
+            {
+              "comp": "chkDrink",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TCheckBox"
+            },
+            {
+              "comp": "chkDrink",
+              "prop": "Parent",
+              "op": "equals",
+              "value": "pnlExtras"
+            }
+          ],
+          "feedback": "chkCheese and chkDrink must be placed INSIDE pnlExtras (drop them on the panel)."
+        }
+      ]
+    },
+    {
+      "id": "a2-t5",
+      "code": "T5",
+      "order": 5,
+      "part": "Stage 2 • TPanel Grouping & 8×8 Grid",
+      "tier": "medium",
+      "points": 10,
+      "title": "Align redReceipt on the 8×8 grid",
+      "targetPane": "pane-inspector",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-inspector",
+          "pane-palette",
+          "pane-design",
+          "pane-structure"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Align redReceipt cleanly on the right side of the 8×8 grid: select redReceipt and set Left = 232, Top = 16, Width = 224, Height = 216.",
+      "desc": "Align redReceipt cleanly on the right side of the 8×8 grid: select redReceipt and set Left = 232, Top = 16, Width = 224, Height = 216.",
+      "hintQuiz": {
+        "question": "Why are all coordinates (232, 16, 224, 216) multiples of 8 in Delphi 2010?",
+        "optionA": "Delphi's default Form Designer snap-to-grid spacing is 8×8 pixels for crisp, symmetrical control alignment.",
+        "optionB": "Delphi only accepts even numbers for variable names.",
+        "correct": "A",
+        "explain": "Spot on! Snapping controls to multiples of 8 keeps margins and side-by-side heights uniform."
+      },
+      "successMsg": "Align redReceipt on the 8×8 grid — done!",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Tuckshop Order Designer",
+          "left": 16,
+          "top": 8,
+          "width": 480,
+          "height": 368,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "name": "rgpStream",
+            "type": "TRadioGroup",
+            "width": 200,
+            "height": 80,
+            "items": [
+              "IT",
+              "CAT",
+              "EGD"
+            ],
+            "itemIndex": 0,
+            "caption": "Subject Stream",
+            "left": 16,
+            "top": 16,
+            "tabOrder": 0
+          },
+          {
+            "name": "sedTickets",
+            "type": "TSpinEdit",
+            "width": 96,
+            "height": 24,
+            "value": 2,
+            "minValue": 1,
+            "maxValue": 20,
+            "left": 16,
+            "top": 112,
+            "tabOrder": 1
+          },
+          {
+            "name": "redReceipt",
+            "type": "TRichEdit",
+            "width": 200,
+            "height": 96,
+            "lines": [
+              "Item\tQty\tTotal",
+              "------------------------"
+            ],
+            "left": 16,
+            "top": 152,
+            "tabOrder": 2
+          },
+          {
+            "name": "pnlExtras",
+            "type": "TPanel",
+            "width": 200,
+            "height": 72,
+            "left": 16,
+            "top": 256
+          },
+          {
+            "name": "chkCheese",
+            "type": "TCheckBox",
+            "width": 136,
+            "height": 24,
+            "parent": "pnlExtras",
+            "caption": "Extra Cheese",
+            "left": 8,
+            "top": 8,
+            "tabOrder": 0
+          },
+          {
+            "name": "chkDrink",
+            "type": "TCheckBox",
+            "width": 136,
+            "height": 24,
+            "parent": "pnlExtras",
+            "caption": "Cold Drink",
+            "left": 8,
+            "top": 40,
+            "tabOrder": 1
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    rgpStream: TRadioGroup;\n    sedTickets: TSpinEdit;\n    redReceipt: TRichEdit;\n    pnlExtras: TPanel;\n    chkCheese: TCheckBox;\n    chkDrink: TCheckBox;\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "redReceipt at 232, 16 sized 224 x 216",
+          "assertions": [
+            {
+              "comp": "redReceipt",
+              "prop": "Left",
+              "op": "equals",
+              "value": 232
+            },
+            {
+              "comp": "redReceipt",
+              "prop": "Top",
+              "op": "equals",
+              "value": 16
+            },
+            {
+              "comp": "redReceipt",
+              "prop": "Width",
+              "op": "equals",
+              "value": 224
+            },
+            {
+              "comp": "redReceipt",
+              "prop": "Height",
+              "op": "equals",
+              "value": 216
+            }
+          ],
+          "feedback": "Set redReceipt Left = 232, Top = 16, Width = 224, Height = 216 in the Object Inspector."
+        }
+      ]
+    },
+    {
+      "id": "a2-t6",
+      "code": "T6",
+      "order": 6,
+      "part": "Stage 2 • Keyboard TabOrder Mastery",
+      "tier": "medium",
+      "points": 10,
+      "title": "Set the TabOrder",
+      "targetPane": "pane-inspector",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-inspector",
+          "pane-palette",
+          "pane-design",
+          "pane-structure"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Click Show TabOrder Badges on the toolbar, then set TabOrder in the Object Inspector: rgpStream → 0, sedTickets → 1, chkCheese → 2, chkDrink → 3.",
+      "desc": "Click Show TabOrder Badges on the toolbar, then set TabOrder in the Object Inspector: rgpStream → 0, sedTickets → 1, chkCheese → 2, chkDrink → 3.",
+      "hintQuiz": {
+        "question": "What does setting TabOrder = 0, 1, 2, 3 accomplish when a user runs the program?",
+        "optionA": "Pressing the Tab key moves keyboard focus logically from top to bottom through the input controls.",
+        "optionB": "It sorts the controls alphabetically in Unit1.pas.",
+        "correct": "A",
+        "explain": "Correct! Good UI usability requires TabOrder to match the visual top-to-bottom flow of inputs."
+      },
+      "successMsg": "Set the TabOrder — done!",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Tuckshop Order Designer",
+          "left": 16,
+          "top": 8,
+          "width": 480,
+          "height": 368,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "name": "rgpStream",
+            "type": "TRadioGroup",
+            "width": 200,
+            "height": 80,
+            "items": [
+              "IT",
+              "CAT",
+              "EGD"
+            ],
+            "itemIndex": 0,
+            "caption": "Subject Stream",
+            "left": 16,
+            "top": 16,
+            "tabOrder": 0
+          },
+          {
+            "name": "sedTickets",
+            "type": "TSpinEdit",
+            "width": 96,
+            "height": 24,
+            "value": 2,
+            "minValue": 1,
+            "maxValue": 20,
+            "left": 16,
+            "top": 112,
+            "tabOrder": 1
+          },
+          {
+            "name": "redReceipt",
+            "type": "TRichEdit",
+            "width": 224,
+            "height": 216,
+            "lines": [
+              "Item\tQty\tTotal",
+              "------------------------"
+            ],
+            "left": 232,
+            "top": 16,
+            "tabOrder": 2
+          },
+          {
+            "name": "pnlExtras",
+            "type": "TPanel",
+            "width": 200,
+            "height": 72,
+            "left": 16,
+            "top": 256
+          },
+          {
+            "name": "chkCheese",
+            "type": "TCheckBox",
+            "width": 136,
+            "height": 24,
+            "parent": "pnlExtras",
+            "caption": "Extra Cheese",
+            "left": 8,
+            "top": 8,
+            "tabOrder": 0
+          },
+          {
+            "name": "chkDrink",
+            "type": "TCheckBox",
+            "width": 136,
+            "height": 24,
+            "parent": "pnlExtras",
+            "caption": "Cold Drink",
+            "left": 8,
+            "top": 40,
+            "tabOrder": 1
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    rgpStream: TRadioGroup;\n    sedTickets: TSpinEdit;\n    redReceipt: TRichEdit;\n    pnlExtras: TPanel;\n    chkCheese: TCheckBox;\n    chkDrink: TCheckBox;\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "TabOrder 0,1,2,3 on the four inputs",
+          "assertions": [
+            {
+              "comp": "rgpStream",
+              "prop": "TabOrder",
+              "op": "equals",
+              "value": 0
+            },
+            {
+              "comp": "sedTickets",
+              "prop": "TabOrder",
+              "op": "equals",
+              "value": 1
+            },
+            {
+              "comp": "chkCheese",
+              "prop": "TabOrder",
+              "op": "equals",
+              "value": 2
+            },
+            {
+              "comp": "chkDrink",
+              "prop": "TabOrder",
+              "op": "equals",
+              "value": 3
+            }
+          ],
+          "feedback": "Set TabOrder: rgpStream 0, sedTickets 1, chkCheese 2, chkDrink 3."
+        }
+      ]
+    },
+    {
+      "id": "a2-t7",
+      "code": "T7",
+      "order": 7,
+      "part": "Stage 3 • TBitBtn Glyphs & Kind",
+      "tier": "medium",
+      "points": 10,
+      "title": "TBitBtn Kind",
+      "targetPane": "pane-palette",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-palette",
+          "pane-design",
+          "pane-inspector",
+          "pane-structure"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Place two TBitBtn controls (Additional): name the first btnOrder with Kind = bkOK, and name the second btnClose with Kind = bkClose.",
+      "desc": "Place two TBitBtn controls (Additional): name the first btnOrder with Kind = bkOK, and name the second btnClose with Kind = bkClose.",
+      "hintQuiz": {
+        "question": "What happens automatically in Delphi 2010 when you change TBitBtn.Kind from bkCustom to bkOK or bkClose?",
+        "optionA": "Delphi assigns a built-in standard glyph icon (green check or exit door) and sets a matching default Caption.",
+        "optionB": "Delphi deletes the button from the form.",
+        "correct": "A",
+        "explain": "Yes! TBitBtn.Kind saves time by supplying standard icons and modal behavior."
+      },
+      "successMsg": "TBitBtn Kind — done!",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Tuckshop Order Designer",
+          "left": 16,
+          "top": 8,
+          "width": 480,
+          "height": 368,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "name": "rgpStream",
+            "type": "TRadioGroup",
+            "width": 200,
+            "height": 80,
+            "items": [
+              "IT",
+              "CAT",
+              "EGD"
+            ],
+            "itemIndex": 0,
+            "caption": "Subject Stream",
+            "left": 16,
+            "top": 16,
+            "tabOrder": 0
+          },
+          {
+            "name": "sedTickets",
+            "type": "TSpinEdit",
+            "width": 96,
+            "height": 24,
+            "value": 2,
+            "minValue": 1,
+            "maxValue": 20,
+            "left": 16,
+            "top": 112,
+            "tabOrder": 1
+          },
+          {
+            "name": "redReceipt",
+            "type": "TRichEdit",
+            "width": 224,
+            "height": 216,
+            "lines": [
+              "Item\tQty\tTotal",
+              "------------------------"
+            ],
+            "left": 232,
+            "top": 16,
+            "tabOrder": 2
+          },
+          {
+            "name": "pnlExtras",
+            "type": "TPanel",
+            "width": 200,
+            "height": 72,
+            "left": 16,
+            "top": 256
+          },
+          {
+            "name": "chkCheese",
+            "type": "TCheckBox",
+            "width": 136,
+            "height": 24,
+            "parent": "pnlExtras",
+            "caption": "Extra Cheese",
+            "left": 8,
+            "top": 8,
+            "tabOrder": 2
+          },
+          {
+            "name": "chkDrink",
+            "type": "TCheckBox",
+            "width": 136,
+            "height": 24,
+            "parent": "pnlExtras",
+            "caption": "Cold Drink",
+            "left": 8,
+            "top": 40,
+            "tabOrder": 3
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    rgpStream: TRadioGroup;\n    sedTickets: TSpinEdit;\n    redReceipt: TRichEdit;\n    pnlExtras: TPanel;\n    chkCheese: TCheckBox;\n    chkDrink: TCheckBox;\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "btnOrder is bkOK and btnClose is bkClose",
+          "assertions": [
+            {
+              "comp": "btnOrder",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TBitBtn"
+            },
+            {
+              "comp": "btnOrder",
+              "prop": "Kind",
+              "op": "equals",
+              "value": "bkOK"
+            },
+            {
+              "comp": "btnClose",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TBitBtn"
+            },
+            {
+              "comp": "btnClose",
+              "prop": "Kind",
+              "op": "equals",
+              "value": "bkClose"
+            }
+          ],
+          "feedback": "Two TBitBtn controls: btnOrder (Kind = bkOK) and btnClose (Kind = bkClose)."
+        }
+      ]
+    },
+    {
+      "id": "a2-t8",
+      "code": "T8",
+      "order": 8,
+      "part": "Stage 3 • TImage.Stretch & TShape Polish",
+      "tier": "medium",
+      "points": 10,
+      "title": "TImage Stretch and TShape",
+      "targetPane": "pane-inspector",
+      "autoCheck": true,
+      "guide": {
+        "allowedPanes": [
+          "pane-inspector",
+          "pane-palette",
+          "pane-design",
+          "pane-structure"
+        ],
+        "wrongClickLimit": 2
+      },
+      "mapPrompt": "Add a TShape (shpBanner, Shape = stRoundRect, Color = clSkyBlue) and a TImage (imgLogo, Width = 64, Height = 64). Notice the crest is clipped — set Stretch = True on imgLogo, then press F9 to run!",
+      "desc": "Add a TShape (shpBanner, Shape = stRoundRect, Color = clSkyBlue) and a TImage (imgLogo, Width = 64, Height = 64). Notice the crest is clipped — set Stretch = True on imgLogo, then press F9 to run!",
+      "hintQuiz": {
+        "question": "Why does a large graphic appear cropped inside a 64×64 TImage until Stretch := True is enabled?",
+        "optionA": "When Stretch is False, TImage displays the picture at its native pixel size (140×140), clipping anything outside 64×64.",
+        "optionB": "Stretch := True converts the TImage into a TButton.",
+        "correct": "A",
+        "explain": "Brilliant! Setting imgLogo.Stretch := True scales the entire crest cleanly to fit Width and Height."
+      },
+      "successMsg": "Activity 2 Mastered! VCL selection, TPanel grouping, 8×8 grid, TabOrder, TBitBtn.Kind and TImage.Stretch.",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Tuckshop Order Designer",
+          "left": 16,
+          "top": 8,
+          "width": 480,
+          "height": 368,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "name": "rgpStream",
+            "type": "TRadioGroup",
+            "width": 200,
+            "height": 80,
+            "items": [
+              "IT",
+              "CAT",
+              "EGD"
+            ],
+            "itemIndex": 0,
+            "caption": "Subject Stream",
+            "left": 16,
+            "top": 16,
+            "tabOrder": 0
+          },
+          {
+            "name": "sedTickets",
+            "type": "TSpinEdit",
+            "width": 96,
+            "height": 24,
+            "value": 2,
+            "minValue": 1,
+            "maxValue": 20,
+            "left": 16,
+            "top": 112,
+            "tabOrder": 1
+          },
+          {
+            "name": "redReceipt",
+            "type": "TRichEdit",
+            "width": 224,
+            "height": 216,
+            "lines": [
+              "Item\tQty\tTotal",
+              "------------------------"
+            ],
+            "left": 232,
+            "top": 16,
+            "tabOrder": 2
+          },
+          {
+            "name": "pnlExtras",
+            "type": "TPanel",
+            "width": 200,
+            "height": 72,
+            "left": 16,
+            "top": 256
+          },
+          {
+            "name": "chkCheese",
+            "type": "TCheckBox",
+            "width": 136,
+            "height": 24,
+            "parent": "pnlExtras",
+            "caption": "Extra Cheese",
+            "left": 8,
+            "top": 8,
+            "tabOrder": 2
+          },
+          {
+            "name": "chkDrink",
+            "type": "TCheckBox",
+            "width": 136,
+            "height": 24,
+            "parent": "pnlExtras",
+            "caption": "Cold Drink",
+            "left": 8,
+            "top": 40,
+            "tabOrder": 3
+          },
+          {
+            "name": "btnOrder",
+            "type": "TBitBtn",
+            "width": 96,
+            "height": 32,
+            "kind": "bkOK",
+            "left": 232,
+            "top": 240,
+            "caption": "OK",
+            "tabOrder": 3
+          },
+          {
+            "name": "btnClose",
+            "type": "TBitBtn",
+            "width": 96,
+            "height": 32,
+            "kind": "bkClose",
+            "left": 344,
+            "top": 240,
+            "caption": "Close",
+            "tabOrder": 4
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    rgpStream: TRadioGroup;\n    sedTickets: TSpinEdit;\n    redReceipt: TRichEdit;\n    pnlExtras: TPanel;\n    chkCheese: TCheckBox;\n    chkDrink: TCheckBox;\n    btnOrder: TBitBtn;\n    btnClose: TBitBtn;\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "shpBanner and imgLogo configured, and the project was run",
+          "assertions": [
+            {
+              "comp": "shpBanner",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TShape"
+            },
+            {
+              "comp": "shpBanner",
+              "prop": "Shape",
+              "op": "equals",
+              "value": "stRoundRect"
+            },
+            {
+              "comp": "shpBanner",
+              "prop": "Color",
+              "op": "equals",
+              "value": "clSkyBlue"
+            },
+            {
+              "comp": "imgLogo",
+              "prop": "Type",
+              "op": "equals",
+              "value": "TImage"
+            },
+            {
+              "comp": "imgLogo",
+              "prop": "Width",
+              "op": "equals",
+              "value": 64
+            },
+            {
+              "comp": "imgLogo",
+              "prop": "Height",
+              "op": "equals",
+              "value": 64
+            },
+            {
+              "comp": "imgLogo",
+              "prop": "Stretch",
+              "op": "equals",
+              "value": true
+            },
+            {
+              "comp": "@session",
+              "prop": "ran",
+              "op": "equals",
+              "value": true
+            }
+          ],
+          "feedback": "shpBanner: stRoundRect + clSkyBlue. imgLogo: 64 x 64 with Stretch = True. Then press F9."
+        }
+      ]
+    }
+  ]
+}

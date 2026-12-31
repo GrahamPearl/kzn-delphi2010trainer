@@ -1,0 +1,56 @@
+{
+  "taskId": "m1-greeting",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Greets Sipho",
+      "weight": 1,
+      "inputs": {
+        "edtName": "Sipho"
+      },
+      "trigger": "btnGreetClick",
+      "assertions": [
+        {
+          "comp": "lblGreeting",
+          "prop": "Caption",
+          "op": "equals",
+          "value": "Sawubona, Sipho!"
+        }
+      ]
+    },
+    {
+      "id": "hid-2",
+      "name": "Name with a space",
+      "weight": 1,
+      "inputs": {
+        "edtName": "Nomsa Dube"
+      },
+      "trigger": "btnGreetClick",
+      "assertions": [
+        {
+          "comp": "lblGreeting",
+          "prop": "Caption",
+          "op": "equals",
+          "value": "Sawubona, Nomsa Dube!"
+        }
+      ]
+    },
+    {
+      "id": "hid-3",
+      "name": "Empty name",
+      "weight": 1,
+      "inputs": {
+        "edtName": ""
+      },
+      "trigger": "btnGreetClick",
+      "assertions": [
+        {
+          "comp": "lblGreeting",
+          "prop": "Caption",
+          "op": "equals",
+          "value": "Sawubona, !"
+        }
+      ]
+    }
+  ]
+}

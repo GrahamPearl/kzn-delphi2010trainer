@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in – Delphi INFT Platform</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <!-- Mount hook: js/pages/login-ui.js -->
+  <main class="login-card panel" id="login-root" data-page="login">
+    <header>Delphi 2010 INFT Platform</header>
+    <form class="body" id="login-form" autocomplete="on">
+      <div class="field"><label for="username">Username or e-mail</label><input type="text" id="username" name="username" autocomplete="username" autocapitalize="none" required></div>
+      <div class="field"><label for="password">Password</label><input type="password" id="password" name="password" autocomplete="current-password" required></div>
+      <label class="inline"><input type="checkbox" id="shared-pc" checked> This is a shared computer (recommended in school labs)</label>
+      <button type="submit" class="primary" id="btn-login">Sign in</button>
+      <p class="msg error" id="login-error" role="alert" hidden></p>
+      <p class="muted"><a href="reset-request.html">Forgot your username or password? Ask for a reset</a></p>
+      <p class="muted" id="reset-row" hidden><button type="button" class="linklike" id="btn-reset">Forgot your password? E-mail me a reset link</button></p>
+      <p class="msg" id="login-info" role="status" hidden></p>
+    </form>
+    <form class="body" id="change-form" hidden>
+      <p class="msg">First sign-in: choose your own password (at least 8 characters).</p>
+      <div class="field"><label for="new-password">New password</label><input type="password" id="new-password" autocomplete="new-password" minlength="8" required></div>
+      <div class="field"><label for="new-password2">Repeat new password</label><input type="password" id="new-password2" autocomplete="new-password" minlength="8" required></div>
+      <button type="submit" class="primary">Save password</button>
+      <p class="msg error" id="change-error" role="alert" hidden></p>
+    </form>
+    <p class="body msg" id="setup-link" hidden>First time here? <a href="setup.html">Set up the platform and register the administrator</a>.</p>
+  </main>
+  <script type="module" src="js/pages/login-ui.js"></script>
+</body>
+</html>

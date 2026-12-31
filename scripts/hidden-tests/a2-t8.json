@@ -1,0 +1,36 @@
+{
+  "taskId": "a2-t8",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Shape and image",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "shpBanner",
+          "prop": "Shape",
+          "op": "equals",
+          "value": "stRoundRect"
+        },
+        {
+          "comp": "shpBanner",
+          "prop": "Color",
+          "op": "equals",
+          "value": "clSkyBlue"
+        },
+        {
+          "comp": "imgLogo",
+          "prop": "Stretch",
+          "op": "equals",
+          "value": true
+        },
+        {
+          "comp": "imgLogo",
+          "prop": "Width",
+          "op": "equals",
+          "value": 64
+        }
+      ]
+    }
+  ]
+}

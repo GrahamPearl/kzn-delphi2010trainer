@@ -1,0 +1,73 @@
+{
+  "taskId": "m4-pass-distinction",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "80 is the Distinction boundary",
+      "weight": 1,
+      "inputs": {
+        "edtMark": "80"
+      },
+      "trigger": "btnCheckClick",
+      "assertions": [
+        {
+          "comp": "lblStatus",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "[Dd]istinction"
+        }
+      ]
+    },
+    {
+      "id": "hid-2",
+      "name": "79 is a Pass",
+      "weight": 1,
+      "inputs": {
+        "edtMark": "79"
+      },
+      "trigger": "btnCheckClick",
+      "assertions": [
+        {
+          "comp": "lblStatus",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "[Pp]ass"
+        }
+      ]
+    },
+    {
+      "id": "hid-3",
+      "name": "50 is the Pass boundary",
+      "weight": 1,
+      "inputs": {
+        "edtMark": "50"
+      },
+      "trigger": "btnCheckClick",
+      "assertions": [
+        {
+          "comp": "lblStatus",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "[Pp]ass"
+        }
+      ]
+    },
+    {
+      "id": "hid-4",
+      "name": "49 is a Fail",
+      "weight": 1,
+      "inputs": {
+        "edtMark": "49"
+      },
+      "trigger": "btnCheckClick",
+      "assertions": [
+        {
+          "comp": "lblStatus",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "[Ff]ail"
+        }
+      ]
+    }
+  ]
+}

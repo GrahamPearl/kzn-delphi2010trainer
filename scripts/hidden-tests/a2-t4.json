@@ -1,0 +1,42 @@
+{
+  "taskId": "a2-t4",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "pnlExtras contains chkCheese and chkDrink",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "pnlExtras",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TPanel"
+        },
+        {
+          "comp": "chkCheese",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TCheckBox"
+        },
+        {
+          "comp": "chkCheese",
+          "prop": "Parent",
+          "op": "equals",
+          "value": "pnlExtras"
+        },
+        {
+          "comp": "chkDrink",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TCheckBox"
+        },
+        {
+          "comp": "chkDrink",
+          "prop": "Parent",
+          "op": "equals",
+          "value": "pnlExtras"
+        }
+      ]
+    }
+  ]
+}

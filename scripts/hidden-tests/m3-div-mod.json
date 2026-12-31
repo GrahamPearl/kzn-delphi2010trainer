@@ -1,0 +1,53 @@
+{
+  "taskId": "m3-div-mod",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "100 div 7 = 14, mod 2",
+      "weight": 1,
+      "inputs": {
+        "edtTotal": "100",
+        "edtGroups": "7"
+      },
+      "trigger": "btnSplitClick",
+      "assertions": [
+        {
+          "comp": "lblResult",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "14"
+        },
+        {
+          "comp": "lblResult",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "2"
+        }
+      ]
+    },
+    {
+      "id": "hid-2",
+      "name": "Exact fit has no leftover",
+      "weight": 1,
+      "inputs": {
+        "edtTotal": "20",
+        "edtGroups": "5"
+      },
+      "trigger": "btnSplitClick",
+      "assertions": [
+        {
+          "comp": "lblResult",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "4"
+        },
+        {
+          "comp": "lblResult",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "0"
+        }
+      ]
+    }
+  ]
+}

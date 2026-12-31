@@ -1,0 +1,19 @@
+{
+  "taskId": "e5-variable-swap",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Exact format A=25, B=10",
+      "weight": 1,
+      "trigger": "btnSwapClick",
+      "assertions": [
+        {
+          "comp": "lblSwap",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "^A=25,\\s*B=10$"
+        }
+      ]
+    }
+  ]
+}

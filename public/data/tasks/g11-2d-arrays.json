@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "g11-2d-arrays",
+  "grade": 11,
+  "curriculum": "CAPS",
+  "title": "Two-Dimensional Arrays",
+  "tasks": [
+    {
+      "id": "arr2d-01-row-total",
+      "order": 1,
+      "tier": "medium",
+      "points": 10,
+      "title": "Row Total of a 3 x 4 Grid",
+      "targetPane": "pane-code",
+      "mapPrompt": "Open Unit1.pas, fill arrGrid[r, c] with r * c, then total the row typed into edtRow.",
+      "desc": "arrGrid is array[1..3, 1..4] of Integer. Fill every block with row * column, then add up all four blocks of the row number in edtRow.Text and show the total in lblTotal.Caption.",
+      "hint": "for r := 1 to 3 do for c := 1 to 4 do arrGrid[r, c] := r * c;  then: for c := 1 to 4 do iTotal := iTotal + arrGrid[iRow, c];",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Grid Totals",
+          "width": 380,
+          "height": 220,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TEdit",
+            "name": "edtRow",
+            "left": 24,
+            "top": 24,
+            "width": 60,
+            "height": 24,
+            "text": "2",
+            "tabOrder": 0
+          },
+          {
+            "type": "TButton",
+            "name": "btnTotal",
+            "left": 24,
+            "top": 64,
+            "width": 120,
+            "height": 30,
+            "caption": "Row total",
+            "tabOrder": 1,
+            "events": {
+              "OnClick": "btnTotalClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTotal",
+            "left": 24,
+            "top": 112,
+            "width": 200,
+            "height": 24,
+            "caption": "0"
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    edtRow: TEdit;\n    btnTotal: TButton;\n    lblTotal: TLabel;\n    procedure btnTotalClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnTotalClick(Sender: TObject);\nvar\n  arrGrid: array[1..3, 1..4] of Integer;\n  r, c, iRow, iTotal: Integer;\nbegin\n  iRow := StrToInt(edtRow.Text);\n  iTotal := 0;\n  // TODO: fill arrGrid with r * c, then total row iRow\n  lblTotal.Caption := IntToStr(iTotal);\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Row 2 totals 20",
+          "inputs": {
+            "edtRow": "2"
+          },
+          "trigger": "btnTotalClick",
+          "assertions": [
+            {
+              "comp": "lblTotal",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "20"
+            }
+          ]
+        },
+        {
+          "id": "pub-2",
+          "name": "Row 3 totals 30",
+          "inputs": {
+            "edtRow": "3"
+          },
+          "trigger": "btnTotalClick",
+          "assertions": [
+            {
+              "comp": "lblTotal",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "30"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

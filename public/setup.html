@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>First-run setup – Delphi INFT Platform</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <!-- Mount hook: js/pages/setup-ui.js. Shown only until the first administrator has been registered. -->
+  <header class="app-bar"><h1>Delphi INFT Platform – first-run setup</h1><span class="spacer"></span><a href="index.html" class="who">Sign-in page</a></header>
+  <main class="page setup-card" id="setup-root" data-page="setup">
+
+    <!-- Firebase not configured yet -->
+    <section class="panel" id="panel-config" hidden>
+      <header>Firebase is not configured yet</header>
+      <div class="body">
+        <p class="msg error">The file <code>public/js/firebase-config.js</code> still contains <code>REPLACE_ME</code> values.</p>
+        <ol>
+          <li>Firebase console → Project settings → <b>Your apps</b> → Web app → copy the configuration.</li>
+          <li>Paste it into <code>firebaseConfig</code> in <code>public/js/firebase-config.js</code> and deploy again.</li>
+          <li>Enable <b>Authentication → Sign-in method → Email/Password</b> and create the <b>Firestore</b> database.</li>
+          <li>Deploy the rules: <code>firebase deploy --only firestore:rules,firestore:indexes,hosting</code></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Already finished -->
+    <section class="panel" id="panel-complete" hidden>
+      <header>Setup has already been completed</header>
+      <div class="body"><p>An administrator has already been registered, so this page is switched off.</p><p><a class="btn" href="index.html">Go to the sign-in page</a></p></div>
+    </section>
+
+    <p class="msg error" id="setup-error" role="alert" hidden></p>
+    <p class="msg" id="setup-info" role="status" hidden></p>
+
+    <section id="wizard" hidden>
+      <ol class="stepper" id="stepper" aria-label="Setup progress">
+        <li data-step="create">1. Account</li><li data-step="verify">2. Verify e-mail</li><li data-step="org">3. Organisation</li><li data-step="done">4. Done</li>
+      </ol>
+
+      <!-- Step 1 -->
+      <section class="panel" id="step-create" hidden aria-labelledby="h-create">
+        <header id="h-create">Create the administrator account</header>
+        <form class="body" id="form-create" autocomplete="on" novalidate>
+          <p class="muted">The administrator can create schools, teachers and see every learner’s results. Use a <b>real e-mail address you can open now</b> — Firebase will send a verification link to it.</p>
+          <div class="field"><label for="c-name">Full name</label><input type="text" id="c-name" autocomplete="name" required></div>
+          <div class="field"><label for="c-email">E-mail address</label><input type="text" id="c-email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></div>
+          <div class="field"><label for="c-pw">Password</label><input type="password" id="c-pw" autocomplete="new-password" required aria-describedby="pw-help pw-label"></div>
+          <div class="field"><label for="c-pw2">Repeat password</label><input type="password" id="c-pw2" autocomplete="new-password" required></div>
+          <label class="inline"><input type="checkbox" id="c-show"> Show passwords</label>
+          <p class="muted" id="caps-hint" hidden>Caps Lock is on.</p>
+          <div class="strength" aria-live="polite"><meter id="pw-meter" min="0" max="4" value="0" aria-label="Password strength"></meter><span id="pw-label">Very weak</span></div>
+          <ul class="reqs" id="pw-help"></ul>
+          <ul class="problems" id="pw-problems" aria-live="polite"></ul>
+          <div class="row"><button type="submit" class="primary" id="btn-create">Create account and send verification e-mail</button></div>
+          <p class="muted">Already started setup earlier? <button type="button" class="linklike" id="btn-show-resume">Resume setup</button></p>
+        </form>
+        <form class="body" id="form-resume" hidden novalidate>
+          <p class="muted">Sign in with the e-mail and password you chose when you started setup.</p>
+          <div class="field"><label for="r-email">E-mail address</label><input type="text" id="r-email" inputmode="email" autocomplete="username" autocapitalize="none"></div>
+          <div class="field"><label for="r-pw">Password</label><input type="password" id="r-pw" autocomplete="current-password"></div>
+          <div class="row"><button type="submit" class="primary" id="btn-resume">Resume setup</button><button type="button" id="btn-hide-resume">Back</button></div>
+        </form>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="panel" id="step-verify" hidden aria-labelledby="h-verify">
+        <header id="h-verify">Verify your e-mail address</header>
+        <div class="body">
+          <p>We sent a verification link to <b id="sent-to"></b>. Open the e-mail (check the spam folder too) and click the link. You may keep this page open: it continues by itself.</p>
+          <p class="muted" id="verify-status" role="status">Waiting for verification…</p>
+          <div class="row">
+            <button type="button" class="primary" id="btn-check">I have verified my e-mail</button>
+            <button type="button" id="btn-resend">Resend e-mail</button>
+            <button type="button" id="btn-different">Use a different e-mail</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="panel" id="step-org" hidden aria-labelledby="h-org">
+        <header id="h-org">Your organisation</header>
+        <form class="body" id="form-org" novalidate>
+          <p class="msg success">E-mail verified: <b id="verified-email"></b></p>
+          <div class="field"><label for="o-name">Full name</label><input type="text" id="o-name" autocomplete="name" required></div>
+          <div class="field"><label for="o-district-name">District / organisation name</label><input type="text" id="o-district-name" placeholder="e.g. iLembe District" required></div>
+          <div class="field"><label for="o-district-id">District id</label><input type="text" id="o-district-id" placeholder="ilembe" autocapitalize="none" spellcheck="false" required aria-describedby="district-help"><small class="muted" id="district-help">Lower-case letters, digits and dashes (2–30). Schools and staff will be linked to this id and it cannot be renamed later.</small></div>
+          <div class="field"><label for="o-code">Setup code</label><input type="text" id="o-code" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="code-help"><small class="muted" id="code-help">The person who deployed this site should have created a setup code (<code>scripts/create-setup-code.mjs</code>). Enter it here. Leave empty only if no code was created.</small></div>
+          <label class="inline"><input type="checkbox" id="o-understand"> I understand this account has full control of the platform and its learner data.</label>
+          <div class="row"><button type="submit" class="primary" id="btn-finish" disabled>Finish setup</button></div>
+        </form>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="panel" id="step-done" hidden aria-labelledby="h-done">
+        <header id="h-done">Setup complete</header>
+        <div class="body">
+          <p class="msg success">You are registered as the platform administrator.</p>
+          <ol>
+            <li>Open the <b>administrator dashboard</b> and add your first <b>school</b>.</li>
+            <li>Create <b>teacher</b> accounts (each gets a temporary password to change at first sign-in).</li>
+            <li>Teachers create classes and paste a learner list to create learner accounts.</li>
+            <li>Remove the setup code: <code>node scripts/create-setup-code.mjs --remove</code> (it has no effect any more, but tidy up).</li>
+          </ol>
+          <p><a class="btn primary" href="admin.html" id="link-admin">Open the administrator dashboard</a></p>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="js/pages/setup-ui.js"></script>
+</body>
+</html>

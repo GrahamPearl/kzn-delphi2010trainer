@@ -1,0 +1,45 @@
+/* tokens.css — colours, spacing, type, focus rings. Palette is lifted from the Delphi 2010 / Windows 7 chrome
+   so the portal and the IDE feel like one product. */
+:root {
+  --btnface: #f0f0f0;
+  --window: #ffffff;
+  --ink: #1b1f27;
+  --ink-soft: #4b5563;
+  --edge: #828790;           /* classic window border */
+  --edge-soft: #c9ced6;
+  --title-top: #dce8f8;      /* docked-pane caption gradient */
+  --title-bot: #b9cdea;
+  --title-ink: #1e395b;
+  --select: #316ac5;         /* VCL selection blue */
+  --select-ink: #ffffff;
+  --ok: #1f7a3a;
+  --ok-bg: #e4f4e8;
+  --bad: #a4262c;
+  --bad-bg: #fbe7e8;
+  --warn-bg: #fff4ce;
+  --grid-dot: #9aa3b0;
+
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px;
+  --radius: 2px;             /* Win7 controls are nearly square */
+
+  --font-ui: "Segoe UI", Tahoma, Verdana, system-ui, sans-serif;
+  --font-code: Consolas, "Lucida Console", "Courier New", monospace;
+  --fs-0: 12px; --fs-1: 13px; --fs-2: 15px; --fs-3: 18px; --fs-4: 24px;
+
+  --focus: 0 0 0 2px var(--window), 0 0 0 4px var(--select);
+}
+
+/* High-contrast toggle (spec §6.6): <html data-theme="hc"> */
+:root[data-theme="hc"] {
+  --btnface: #000000; --window: #000000; --ink: #ffffff; --ink-soft: #f5f5a0;
+  --edge: #ffffff; --edge-soft: #ffffff; --title-top: #000000; --title-bot: #000000; --title-ink: #ffff00;
+  --select: #00ffff; --select-ink: #000000; --ok: #7CFC00; --ok-bg: #000000; --bad: #ff6b6b; --bad-bg: #000000;
+  --warn-bg: #000000; --grid-dot: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-family: var(--font-ui); font-size: var(--fs-1); color: var(--ink); background: var(--btnface); }
+body { margin: 0; min-height: 100vh; }
+:focus-visible { outline: none; box-shadow: var(--focus); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

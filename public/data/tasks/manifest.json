@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.1.0",
+  "modules": [
+    {
+      "moduleId": "activity-1-pane-navigation",
+      "order": 1,
+      "grade": 10,
+      "label": "Activity 1 – Panes & Scaffolding",
+      "title": "Activity 1 – Pane Navigation & Visual Scaffolding",
+      "file": "activity-1-pane-navigation.json"
+    },
+    {
+      "moduleId": "activity-2-vcl-selection-layout",
+      "order": 2,
+      "grade": 10,
+      "label": "Activity 2 – VCL & Layout",
+      "title": "Activity 2 – VCL Selection & Layout Mastery",
+      "file": "activity-2-vcl-selection-layout.json"
+    },
+    {
+      "moduleId": "g10-easy",
+      "order": 3,
+      "grade": 10,
+      "label": "Practice – Easy",
+      "title": "Grade 10 IT – Easy (Foundational)",
+      "file": "g10-easy.json"
+    },
+    {
+      "moduleId": "g10-medium",
+      "order": 4,
+      "grade": 10,
+      "label": "Practice – Medium",
+      "title": "Grade 10 IT – Medium (Core CAPS)",
+      "file": "g10-medium.json"
+    },
+    {
+      "moduleId": "conditionals",
+      "order": 5,
+      "grade": 10,
+      "label": "Conditionals",
+      "title": "Conditional Logic & Boolean Operators",
+      "file": "conditionals.json"
+    },
+    {
+      "moduleId": "string-char-handling",
+      "order": 6,
+      "grade": 10,
+      "label": "Strings & Chars",
+      "title": "String & Char Handling",
+      "file": "string-char-handling.json"
+    },
+    {
+      "moduleId": "g11-2d-arrays",
+      "order": 7,
+      "grade": 11,
+      "label": "2D Arrays (Gr 11 – disabled by default)",
+      "title": "Two-Dimensional Arrays",
+      "file": "g11-2d-arrays.json"
+    }
+  ]
+}

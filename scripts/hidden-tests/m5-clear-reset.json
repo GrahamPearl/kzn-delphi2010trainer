@@ -1,0 +1,34 @@
+{
+  "taskId": "m5-clear-reset",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Works when the edit already has text",
+      "weight": 1,
+      "inputs": {
+        "edtInput": "abc 123"
+      },
+      "trigger": "btnClearClick",
+      "assertions": [
+        {
+          "comp": "edtInput",
+          "prop": "Text",
+          "op": "equals",
+          "value": ""
+        },
+        {
+          "comp": "lblResult",
+          "prop": "Caption",
+          "op": "equals",
+          "value": ""
+        },
+        {
+          "comp": "pnlBox",
+          "prop": "Color",
+          "op": "equals",
+          "value": "clBtnFace"
+        }
+      ]
+    }
+  ]
+}

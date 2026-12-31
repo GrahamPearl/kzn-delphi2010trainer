@@ -1,0 +1,18 @@
+{
+  "taskId": "a1-t8",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Form colour",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "frmMain",
+          "prop": "Color",
+          "op": "equals",
+          "value": "clSkyBlue"
+        }
+      ]
+    }
+  ]
+}

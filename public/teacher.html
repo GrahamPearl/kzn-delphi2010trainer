@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teacher – Delphi INFT Platform</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/portal.css">
+</head>
+<body>
+  <!-- Mount hook: js/pages/teacher-ui.js -->
+  <header class="app-bar">
+    <h1>Teacher dashboard</h1><span class="spacer"></span>
+    <span class="who" id="who"></span>
+    <button type="button" id="btn-logout">Sign out</button>
+  </header>
+  <main class="page" id="teacher-root" data-page="teacher">
+    <section class="panel" aria-labelledby="h-classes">
+      <header id="h-classes">Class</header>
+      <div class="body">
+        <div class="row">
+          <div class="field"><label for="class-select">My classes</label><select id="class-select"></select></div>
+          <div class="field"><label for="new-class-name">New class name</label><input type="text" id="new-class-name" placeholder="e.g. 10A INFT"></div>
+          <div class="field"><label for="new-class-grade">Grade</label><select id="new-class-grade"><option>10</option><option>11</option><option>12</option></select></div>
+          <button type="button" id="btn-create-class">Create class</button>
+        </div>
+        <div class="row" id="class-actions">
+          <button type="button" id="btn-rename-class">Rename class</button>
+          <button type="button" id="btn-archive-class">Archive class</button>
+          <label class="inline"><input type="checkbox" id="chk-archived"> Show archived classes</label>
+        </div>
+        <form class="row" id="rename-form" hidden>
+          <div class="field"><label for="rename-input">New class name</label><input type="text" id="rename-input" maxlength="60"></div>
+          <button type="submit" class="primary">Save name</button><button type="button" id="btn-rename-cancel">Cancel</button>
+        </form>
+        <p class="muted">Archiving hides a class from your list and keeps its records; an administrator can delete a class permanently.</p>
+        <p class="msg" id="class-msg" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-roster">
+      <header id="h-roster">Roster &amp; bulk provisioning</header>
+      <div class="body">
+        <label class="inline"><input type="checkbox" id="chk-inactive"> Show deactivated learners</label>
+        <p class="msg" id="roster-msg" role="status" hidden></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Learner</th><th>Username</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="roster-body"></tbody>
+        </table></div>
+        <div class="field">
+          <label for="csv-input">Paste CSV: <code>Full name, username (optional), password (optional)</code> – one learner per line</label>
+          <textarea id="csv-input" spellcheck="false" placeholder="Thandi Mokoena&#10;Sipho Dlamini,hillcrest.sdlamini"></textarea>
+        </div>
+        <div class="row">
+          <input type="file" id="csv-file" accept=".csv,text/csv" aria-label="Load CSV file">
+          <button type="button" id="btn-preview-csv">Preview</button>
+          <button type="button" id="btn-provision" class="primary" disabled>Create accounts</button>
+        </div>
+        <div id="provision-out"></div>
+      </div>
+    </section>
+
+    <p class="msg" id="expiry-banner" role="status" hidden><span></span> <button type="button" id="btn-banner-export">Export marksheet CSV</button></p>
+
+    <section class="panel" aria-labelledby="h-reset">
+      <header id="h-reset">Password-reset requests</header>
+      <div class="body">
+        <p class="muted">Learners who cannot sign in ask for a reset on the sign-in page. <b>Check it really is the learner</b> (in person or by knowing them) before you press <b>Approve</b>. An administrator then issues a temporary password and gives you the sheet; the learner must choose a new password at first sign-in.</p>
+        <p class="msg" id="reset-msg" role="status" hidden></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Learner</th><th>Username</th><th>Class</th><th>Asked</th><th>Note</th><th>Status</th><th></th></tr></thead>
+          <tbody id="reset-body"></tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-grade">
+      <header id="h-grade">Grading (hidden tests)</header>
+      <div class="body">
+        <div class="row">
+          <div class="field"><label for="task-select">Task</label><select id="task-select"></select></div>
+          <button type="button" id="btn-run-hidden" class="primary">Run hidden tests for class</button>
+          <button type="button" id="btn-export-task">Export task CSV</button>
+          <button type="button" id="btn-export-marksheet">Export class marksheet CSV</button>
+        </div>
+        <p class="msg" id="grade-msg" role="status" hidden></p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Learner</th><th>Status</th><th class="num">Graded attempts</th><th class="num">Public %</th><th class="num">Submitted %</th><th class="num">Hidden %</th><th>Error codes</th><th>Code kept</th><th></th></tr></thead>
+          <tbody id="grade-body"></tbody>
+        </table></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="learner-dialog" aria-labelledby="learner-title">
+    <header id="learner-title">Edit learner</header>
+    <form id="learner-form" method="dialog">
+      <div class="body">
+        <div class="field"><label for="learner-name">Full name</label><input type="text" id="learner-name" maxlength="80" required></div>
+        <div class="field"><label for="learner-class">Class</label><select id="learner-class"></select></div>
+        <p class="muted">Username <b id="learner-username"></b> cannot be changed. Moving a learner to another class starts their task progress afresh in that class.</p>
+        <p class="msg error" id="learner-error" role="alert" hidden></p>
+      </div>
+      <footer><button type="button" id="btn-learner-cancel">Cancel</button><button type="submit" class="primary">Save</button></footer>
+    </form>
+  </dialog>
+
+  <dialog id="code-dialog" aria-labelledby="code-title">
+    <header id="code-title">Submission</header>
+    <div class="body"><div id="code-meta"></div><h3>Unit1.pas</h3><pre class="code" id="code-view"></pre><div id="code-tests"></div></div>
+    <footer><button type="button" id="btn-close-code">Close</button></footer>
+  </dialog>
+  <script type="module" src="js/pages/teacher-ui.js"></script>
+</body>
+</html>

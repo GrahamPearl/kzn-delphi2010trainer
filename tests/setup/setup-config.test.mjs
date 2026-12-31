@@ -1,0 +1,10 @@
+import { JSDOM } from "jsdom";
+import { readFileSync } from "node:fs";
+globalThis.__FB_CONFIG = { apiKey: "REPLACE_ME", authDomain: "REPLACE_ME.firebaseapp.com", projectId: "REPLACE_ME", storageBucket: "x", messagingSenderId: "x", appId: "x" };
+const html = readFileSync(new URL("./public/setup.html", import.meta.url), "utf8").replace(/<script[\s\S]*?<\/script>/g, "");
+const w = new JSDOM(html, { url: "http://localhost/setup.html" }).window;
+for (const k of ["window", "document", "HTMLElement", "Element", "Event", "location"]) Object.defineProperty(globalThis, k, { value: k === "window" ? w : w[k], configurable: true, writable: true });
+await import("./public/js/pages/setup-ui.js");
+await new Promise((r) => setTimeout(r, 100));
+const ok = w.document.getElementById("panel-config").hidden === false && w.document.getElementById("wizard").hidden === true;
+console.log(ok ? "ok   placeholder firebase-config shows the configuration help, not the wizard" : "FAIL placeholder config"); process.exit(ok ? 0 : 1);

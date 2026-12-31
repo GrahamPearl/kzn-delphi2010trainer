@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "string-char-handling",
+  "grade": 10,
+  "curriculum": "CAPS",
+  "title": "String & Char Handling",
+  "tasks": [
+    {
+      "id": "str-02-count-vowels",
+      "order": 2,
+      "tier": "medium",
+      "points": 10,
+      "title": "Vowel Counter (1-based strings)",
+      "targetPane": "pane-code",
+      "mapPrompt": "Open Unit1.pas and loop through every character of edtWord.Text.",
+      "desc": "Count the vowels (a, e, i, o, u – any case) in edtWord.Text and show the number in lblCount.Caption. Remember: the first character of a string is s[1], not s[0].",
+      "hint": "for i := 1 to Length(sWord) do if UpCase(sWord[i]) in ['A','E','I','O','U'] then Inc(iCount);",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Vowel Counter",
+          "width": 380,
+          "height": 220,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TEdit",
+            "name": "edtWord",
+            "left": 24,
+            "top": 24,
+            "width": 200,
+            "height": 24,
+            "text": "Education",
+            "tabOrder": 0
+          },
+          {
+            "type": "TButton",
+            "name": "btnCount",
+            "left": 24,
+            "top": 64,
+            "width": 120,
+            "height": 30,
+            "caption": "Count vowels",
+            "tabOrder": 1,
+            "events": {
+              "OnClick": "btnCountClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblCount",
+            "left": 24,
+            "top": 112,
+            "width": 200,
+            "height": 24,
+            "caption": "0"
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    edtWord: TEdit;\n    btnCount: TButton;\n    lblCount: TLabel;\n    procedure btnCountClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnCountClick(Sender: TObject);\nvar\n  sWord: String;\n  i, iCount: Integer;\nbegin\n  sWord := edtWord.Text;\n  iCount := 0;\n  // TODO: loop from 1 to Length(sWord) and count vowels\n  lblCount.Caption := IntToStr(iCount);\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Education has 5 vowels",
+          "inputs": {
+            "edtWord": "Education"
+          },
+          "trigger": "btnCountClick",
+          "assertions": [
+            {
+              "comp": "lblCount",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "5"
+            }
+          ]
+        },
+        {
+          "id": "pub-2",
+          "name": "No vowels",
+          "inputs": {
+            "edtWord": "rhythm"
+          },
+          "trigger": "btnCountClick",
+          "assertions": [
+            {
+              "comp": "lblCount",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "0"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

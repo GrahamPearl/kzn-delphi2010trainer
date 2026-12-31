@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "g10-medium",
+  "grade": 10,
+  "curriculum": "CAPS",
+  "title": "Grade 10 IT – Medium (Core CAPS)",
+  "tasks": [
+    {
+      "id": "m1-greeting",
+      "code": "M1",
+      "order": 1,
+      "tier": "medium",
+      "points": 10,
+      "title": "Personalized Greeting",
+      "targetPane": "pane-code",
+      "mapPrompt": "Read edtName.Text in btnGreetClick and build the greeting with +.",
+      "desc": "In btnGreetClick, read edtName.Text and set lblGreeting.Caption to 'Sawubona, ' + edtName.Text + '!'.",
+      "hints": [
+        "Concatenate strings with + in Pascal: 'Sawubona, ' + edtName.Text + '!'."
+      ],
+      "hint": "Concatenate strings with + in Pascal: 'Sawubona, ' + edtName.Text + '!'.",
+      "successMsg": "M1 Complete! String concatenation with edtName.Text works.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Medium M1 — Greeting",
+          "left": 16,
+          "top": 8,
+          "width": 520,
+          "height": 340,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TLabel",
+            "name": "lblPrompt",
+            "left": 32,
+            "top": 32,
+            "width": 96,
+            "height": 18,
+            "caption": "Learner Name:"
+          },
+          {
+            "type": "TEdit",
+            "name": "edtName",
+            "left": 128,
+            "top": 24,
+            "width": 150,
+            "height": 22,
+            "text": "Sipho"
+          },
+          {
+            "type": "TButton",
+            "name": "btnGreet",
+            "left": 32,
+            "top": 64,
+            "width": 112,
+            "height": 28,
+            "caption": "Greet Learner",
+            "events": {
+              "OnClick": "btnGreetClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblGreeting",
+            "left": 32,
+            "top": 112,
+            "width": 280,
+            "height": 22,
+            "fontColor": "clNavy",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    lblPrompt: TLabel;\n    edtName: TEdit;\n    btnGreet: TButton;\n    lblGreeting: TLabel;\n    procedure btnGreetClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnGreetClick(Sender: TObject);\nvar\n  sName: String;\nbegin\n  \nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Greets Zinhle",
+          "trigger": "btnGreetClick",
+          "inputs": {
+            "edtName": "Zinhle"
+          },
+          "assertions": [
+            {
+              "comp": "lblGreeting",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "Sawubona, Zinhle!"
+            }
+          ],
+          "feedback": "When edtName.Text = 'Zinhle', expected lblGreeting.Caption = 'Sawubona, Zinhle!'."
+        }
+      ]
+    },
+    {
+      "id": "m2-tuckshop-total",
+      "code": "M2",
+      "order": 2,
+      "tier": "medium",
+      "points": 10,
+      "title": "Tuckshop Total",
+      "targetPane": "pane-code",
+      "mapPrompt": "Convert both edit boxes with StrToFloat / StrToInt, multiply, and show the total.",
+      "desc": "In btnCalcClick, convert edtPrice.Text (StrToFloat) and edtQty.Text (StrToInt), multiply them, and display in lblTotal.Caption (using FloatToStr or FloatToStrF).",
+      "hints": [
+        "Use rPrice := StrToFloat(edtPrice.Text); and iQty := StrToInt(edtQty.Text);",
+        "Calculate rTotal := rPrice * iQty; and set lblTotal.Caption := FloatToStrF(rTotal, ffCurrency, 8, 2);"
+      ],
+      "hint": "Use rPrice := StrToFloat(edtPrice.Text); and iQty := StrToInt(edtQty.Text); Calculate rTotal := rPrice * iQty; and set lblTotal.Caption := FloatToStrF(rTotal, ffCurrency, 8, 2);",
+      "successMsg": "M2 Complete! StrToFloat, StrToInt, and total calculation verified.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Medium M2 — Tuckshop Total",
+          "left": 16,
+          "top": 8,
+          "width": 520,
+          "height": 340,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TLabel",
+            "name": "lblP",
+            "left": 32,
+            "top": 32,
+            "width": 96,
+            "height": 18,
+            "caption": "Unit Price (R):"
+          },
+          {
+            "type": "TEdit",
+            "name": "edtPrice",
+            "left": 128,
+            "top": 24,
+            "width": 96,
+            "height": 22,
+            "text": "12.50"
+          },
+          {
+            "type": "TLabel",
+            "name": "lblQ",
+            "left": 32,
+            "top": 64,
+            "width": 96,
+            "height": 18,
+            "caption": "Quantity:"
+          },
+          {
+            "type": "TEdit",
+            "name": "edtQty",
+            "left": 128,
+            "top": 56,
+            "width": 96,
+            "height": 22,
+            "text": "3"
+          },
+          {
+            "type": "TButton",
+            "name": "btnCalc",
+            "left": 32,
+            "top": 96,
+            "width": 120,
+            "height": 28,
+            "caption": "Calculate Total",
+            "events": {
+              "OnClick": "btnCalcClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblTotal",
+            "left": 32,
+            "top": 136,
+            "width": 220,
+            "height": 22,
+            "caption": "R0.00",
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    lblP: TLabel;\n    edtPrice: TEdit;\n    lblQ: TLabel;\n    edtQty: TEdit;\n    btnCalc: TButton;\n    lblTotal: TLabel;\n    procedure btnCalcClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnCalcClick(Sender: TObject);\nvar\n  rPrice, rTotal: Real;\n  iQty: Integer;\nbegin\n  \nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "R15.00 x 4 = 60",
+          "trigger": "btnCalcClick",
+          "inputs": {
+            "edtPrice": "15.00",
+            "edtQty": "4"
+          },
+          "assertions": [
+            {
+              "comp": "lblTotal",
+              "prop": "Caption",
+              "op": "contains",
+              "value": "60"
+            }
+          ],
+          "feedback": "For price 15.00 and qty 4 (total 60), lblTotal.Caption should contain 60."
+        }
+      ]
+    },
+    {
+      "id": "m3-div-mod",
+      "code": "M3",
+      "order": 3,
+      "tier": "medium",
+      "points": 10,
+      "title": "DIV & MOD Split",
+      "targetPane": "pane-code",
+      "mapPrompt": "Use DIV for whole groups and MOD for the leftover items.",
+      "desc": "In btnSplitClick, read integer edtTotal.Text and edtGroups.Text, compute div (groups) and mod (remainder), and show both in lblResult.Caption.",
+      "hints": [
+        "Use iEach := iTotal div iGroups; and iRem := iTotal mod iGroups;",
+        "Convert numbers back with IntToStr(...) when assigning to lblResult.Caption."
+      ],
+      "hint": "Use iEach := iTotal div iGroups; and iRem := iTotal mod iGroups; Convert numbers back with IntToStr(...) when assigning to lblResult.Caption.",
+      "successMsg": "M3 Complete! Integer div and mod calculated accurately.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Medium M3 — DIV & MOD",
+          "left": 16,
+          "top": 8,
+          "width": 520,
+          "height": 340,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TLabel",
+            "name": "lblT",
+            "left": 32,
+            "top": 32,
+            "width": 96,
+            "height": 18,
+            "caption": "Total Items:"
+          },
+          {
+            "type": "TEdit",
+            "name": "edtTotal",
+            "left": 128,
+            "top": 24,
+            "width": 96,
+            "height": 22,
+            "text": "23"
+          },
+          {
+            "type": "TLabel",
+            "name": "lblG",
+            "left": 32,
+            "top": 64,
+            "width": 96,
+            "height": 18,
+            "caption": "Groups:"
+          },
+          {
+            "type": "TEdit",
+            "name": "edtGroups",
+            "left": 128,
+            "top": 56,
+            "width": 96,
+            "height": 22,
+            "text": "5"
+          },
+          {
+            "type": "TButton",
+            "name": "btnSplit",
+            "left": 32,
+            "top": 96,
+            "width": 112,
+            "height": 28,
+            "caption": "Split Items",
+            "events": {
+              "OnClick": "btnSplitClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblResult",
+            "left": 32,
+            "top": 136,
+            "width": 280,
+            "height": 22,
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    lblT: TLabel;\n    edtTotal: TEdit;\n    lblG: TLabel;\n    edtGroups: TEdit;\n    btnSplit: TButton;\n    lblResult: TLabel;\n    procedure btnSplitClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnSplitClick(Sender: TObject);\nvar\n  iTotal, iGroups, iEach, iRem: Integer;\nbegin\n  \nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "17 items in 4 groups -> 4 each, 1 left",
+          "trigger": "btnSplitClick",
+          "inputs": {
+            "edtTotal": "17",
+            "edtGroups": "4"
+          },
+          "assertions": [
+            {
+              "comp": "lblResult",
+              "prop": "Caption",
+              "op": "contains",
+              "value": "4"
+            },
+            {
+              "comp": "lblResult",
+              "prop": "Caption",
+              "op": "contains",
+              "value": "1"
+            }
+          ],
+          "feedback": "For 17 div 4 = 4 and 17 mod 4 = 1, lblResult.Caption must show both numbers."
+        }
+      ]
+    },
+    {
+      "id": "m4-pass-distinction",
+      "code": "M4",
+      "order": 4,
+      "tier": "medium",
+      "points": 10,
+      "title": "Pass / Distinction Check",
+      "targetPane": "pane-code",
+      "mapPrompt": "Use if … then … else if … else in btnCheckClick.",
+      "desc": "In btnCheckClick, read integer mark from edtMark.Text. If mark >= 80 set lblStatus.Caption := 'Distinction', else if mark >= 50 set 'Pass', else 'Fail'.",
+      "hints": [
+        "Use if iMark >= 80 then ... else if iMark >= 50 then ... else ..."
+      ],
+      "hint": "Use if iMark >= 80 then ... else if iMark >= 50 then ... else ...",
+      "successMsg": "M4 Complete! Nested IF / ELSE IF selection logic works for every range.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Medium M4 — Pass / Distinction",
+          "left": 16,
+          "top": 8,
+          "width": 520,
+          "height": 340,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TLabel",
+            "name": "lblM",
+            "left": 32,
+            "top": 32,
+            "width": 88,
+            "height": 18,
+            "caption": "Mark (%):"
+          },
+          {
+            "type": "TEdit",
+            "name": "edtMark",
+            "left": 120,
+            "top": 24,
+            "width": 80,
+            "height": 22,
+            "text": "82"
+          },
+          {
+            "type": "TButton",
+            "name": "btnCheck",
+            "left": 32,
+            "top": 64,
+            "width": 112,
+            "height": 28,
+            "caption": "Check Mark",
+            "events": {
+              "OnClick": "btnCheckClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblStatus",
+            "left": 32,
+            "top": 104,
+            "width": 220,
+            "height": 22,
+            "fontBold": true
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    lblM: TLabel;\n    edtMark: TEdit;\n    btnCheck: TButton;\n    lblStatus: TLabel;\n    procedure btnCheckClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnCheckClick(Sender: TObject);\nvar\n  iMark: Integer;\nbegin\n  \nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "85 is a Distinction",
+          "trigger": "btnCheckClick",
+          "inputs": {
+            "edtMark": "85"
+          },
+          "assertions": [
+            {
+              "comp": "lblStatus",
+              "prop": "Caption",
+              "op": "regex",
+              "value": "[Dd]istinction"
+            }
+          ],
+          "feedback": "For mark 85, expected lblStatus.Caption to contain 'Distinction'."
+        },
+        {
+          "id": "pub-2",
+          "name": "60 is a Pass",
+          "trigger": "btnCheckClick",
+          "inputs": {
+            "edtMark": "60"
+          },
+          "assertions": [
+            {
+              "comp": "lblStatus",
+              "prop": "Caption",
+              "op": "regex",
+              "value": "[Pp]ass"
+            }
+          ],
+          "feedback": "For mark 60, expected lblStatus.Caption to contain 'Pass'."
+        },
+        {
+          "id": "pub-3",
+          "name": "40 is a Fail",
+          "trigger": "btnCheckClick",
+          "inputs": {
+            "edtMark": "40"
+          },
+          "assertions": [
+            {
+              "comp": "lblStatus",
+              "prop": "Caption",
+              "op": "regex",
+              "value": "[Ff]ail"
+            }
+          ],
+          "feedback": "For mark 40, expected lblStatus.Caption to contain 'Fail'."
+        }
+      ]
+    },
+    {
+      "id": "m5-clear-reset",
+      "code": "M5",
+      "order": 5,
+      "tier": "medium",
+      "points": 10,
+      "title": "Clear & Reset Form",
+      "targetPane": "pane-code",
+      "mapPrompt": "Clear the edit and the label, and put the panel colour back to clBtnFace.",
+      "desc": "In btnClearClick, clear edtInput.Text ('') and lblResult.Caption (''), and reset pnlBox.Color := clBtnFace.",
+      "hints": [
+        "Assign empty string '' to Text and Caption, and set pnlBox.Color := clBtnFace;"
+      ],
+      "hint": "Assign empty string '' to Text and Caption, and set pnlBox.Color := clBtnFace;",
+      "successMsg": "M5 Complete! Form inputs, label, and panel color reset cleanly.",
+      "starterPreset": {
+        "form": {
+          "name": "Form1",
+          "caption": "Medium M5 — Clear & Reset",
+          "left": 16,
+          "top": 8,
+          "width": 520,
+          "height": 340,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TEdit",
+            "name": "edtInput",
+            "left": 32,
+            "top": 32,
+            "width": 160,
+            "height": 22,
+            "text": "Sample text"
+          },
+          {
+            "type": "TPanel",
+            "name": "pnlBox",
+            "left": 32,
+            "top": 64,
+            "width": 160,
+            "height": 36,
+            "caption": "Highlighted",
+            "color": "clSkyBlue"
+          },
+          {
+            "type": "TLabel",
+            "name": "lblResult",
+            "left": 32,
+            "top": 104,
+            "width": 160,
+            "height": 20,
+            "caption": "Old Output"
+          },
+          {
+            "type": "TButton",
+            "name": "btnClear",
+            "left": 32,
+            "top": 136,
+            "width": 112,
+            "height": 28,
+            "caption": "Clear & Reset",
+            "events": {
+              "OnClick": "btnClearClick"
+            }
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons;\n\ntype\n  TForm1 = class(TForm)\n    edtInput: TEdit;\n    pnlBox: TPanel;\n    lblResult: TLabel;\n    btnClear: TButton;\n    procedure btnClearClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  Form1: TForm1;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TForm1.btnClearClick(Sender: TObject);\nbegin\n  \nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Edit and label are empty, panel is clBtnFace",
+          "trigger": "btnClearClick",
+          "assertions": [
+            {
+              "comp": "edtInput",
+              "prop": "Text",
+              "op": "equals",
+              "value": ""
+            },
+            {
+              "comp": "lblResult",
+              "prop": "Caption",
+              "op": "equals",
+              "value": ""
+            },
+            {
+              "comp": "pnlBox",
+              "prop": "Color",
+              "op": "equals",
+              "value": "clBtnFace"
+            }
+          ],
+          "feedback": "Ensure edtInput.Text := '', lblResult.Caption := '', and pnlBox.Color := clBtnFace."
+        }
+      ]
+    }
+  ]
+}

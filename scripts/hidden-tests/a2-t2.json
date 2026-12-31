@@ -1,0 +1,36 @@
+{
+  "taskId": "a2-t2",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "sedTickets is a TSpinEdit 1..20 with Value 2",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "sedTickets",
+          "prop": "Type",
+          "op": "equals",
+          "value": "TSpinEdit"
+        },
+        {
+          "comp": "sedTickets",
+          "prop": "MinValue",
+          "op": "equals",
+          "value": 1
+        },
+        {
+          "comp": "sedTickets",
+          "prop": "MaxValue",
+          "op": "equals",
+          "value": 20
+        },
+        {
+          "comp": "sedTickets",
+          "prop": "Value",
+          "op": "equals",
+          "value": 2
+        }
+      ]
+    }
+  ]
+}

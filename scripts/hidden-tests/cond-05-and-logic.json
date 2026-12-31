@@ -1,0 +1,21 @@
+{
+  "taskId": "cond-05-and-logic",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Exact boundary (75.1, 90)",
+      "weight": 1,
+      "inputs": { "edtAvg": "75.1", "edtAttend": "90" },
+      "trigger": "btnCheckClick",
+      "assertions": [ { "comp": "lblEligibility", "prop": "Caption", "op": "equals", "value": "Eligible" } ]
+    },
+    {
+      "id": "hid-2",
+      "name": "Exact average boundary fails (75, 99)",
+      "weight": 1,
+      "inputs": { "edtAvg": "75", "edtAttend": "99" },
+      "trigger": "btnCheckClick",
+      "assertions": [ { "comp": "lblEligibility", "prop": "Caption", "op": "equals", "value": "Not Eligible" } ]
+    }
+  ]
+}

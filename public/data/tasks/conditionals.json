@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "conditionals",
+  "grade": 10,
+  "curriculum": "CAPS",
+  "title": "Conditional Logic & Boolean Operators",
+  "tasks": [
+    {
+      "id": "cond-05-and-logic",
+      "order": 5,
+      "tier": "medium",
+      "points": 10,
+      "title": "Merit Badge Eligibility (AND)",
+      "targetPane": "pane-code",
+      "mapPrompt": "Open Unit1.pas and complete btnCheckClick using AND.",
+      "desc": "Evaluate rAvg > 75 AND iAttend >= 90. Output 'Eligible' or 'Not Eligible' to lblEligibility.Caption.",
+      "hint": "if (rAvg > 75) and (iAttend >= 90) then lblEligibility.Caption := 'Eligible' else lblEligibility.Caption := 'Not Eligible';",
+      "starterPreset": {
+        "form": {
+          "name": "frmMain",
+          "caption": "Merit Check",
+          "width": 440,
+          "height": 280,
+          "color": "clBtnFace"
+        },
+        "components": [
+          {
+            "type": "TEdit",
+            "name": "edtAvg",
+            "left": 140,
+            "top": 24,
+            "width": 90,
+            "height": 24,
+            "text": "80",
+            "tabOrder": 0
+          },
+          {
+            "type": "TEdit",
+            "name": "edtAttend",
+            "left": 140,
+            "top": 60,
+            "width": 90,
+            "height": 24,
+            "text": "95",
+            "tabOrder": 1
+          },
+          {
+            "type": "TButton",
+            "name": "btnCheck",
+            "left": 24,
+            "top": 100,
+            "width": 120,
+            "height": 30,
+            "caption": "Check",
+            "tabOrder": 2,
+            "events": {
+              "OnClick": "btnCheckClick"
+            }
+          },
+          {
+            "type": "TLabel",
+            "name": "lblEligibility",
+            "left": 24,
+            "top": 148,
+            "width": 220,
+            "height": 24,
+            "caption": "---"
+          }
+        ],
+        "unitCode": "unit Unit1;\n\ninterface\n\nuses\n  Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,\n  Dialogs, StdCtrls, ExtCtrls, Spin, Buttons, ComCtrls;\n\ntype\n  TfrmMain = class(TForm)\n    edtAvg: TEdit;\n    edtAttend: TEdit;\n    btnCheck: TButton;\n    lblEligibility: TLabel;\n    procedure btnCheckClick(Sender: TObject);\n  private\n    { Private declarations }\n  public\n    { Public declarations }\n  end;\n\nvar\n  frmMain: TfrmMain;\n\nimplementation\n\n{$R *.dfm}\n\nprocedure TfrmMain.btnCheckClick(Sender: TObject);\nvar\n  rAvg: Real;\n  iAttend: Integer;\nbegin\n  rAvg := StrToFloat(edtAvg.Text);\n  iAttend := StrToInt(edtAttend.Text);\n  // TODO: IF ... AND ... THEN\nend;\n\nend."
+      },
+      "publicTests": [
+        {
+          "id": "pub-1",
+          "name": "Both thresholds met",
+          "inputs": {
+            "edtAvg": "80",
+            "edtAttend": "95"
+          },
+          "trigger": "btnCheckClick",
+          "assertions": [
+            {
+              "comp": "lblEligibility",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "Eligible"
+            }
+          ]
+        },
+        {
+          "id": "pub-2",
+          "name": "Low attendance",
+          "inputs": {
+            "edtAvg": "88",
+            "edtAttend": "85"
+          },
+          "trigger": "btnCheckClick",
+          "assertions": [
+            {
+              "comp": "lblEligibility",
+              "prop": "Caption",
+              "op": "equals",
+              "value": "Not Eligible"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

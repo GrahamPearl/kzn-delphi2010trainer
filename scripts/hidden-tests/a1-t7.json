@@ -1,0 +1,30 @@
+{
+  "taskId": "a1-t7",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "lblTitle caption + size",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "lblTitle",
+          "prop": "Caption",
+          "op": "equalsIgnoreCase",
+          "value": "Grade 10 IT Portal"
+        },
+        {
+          "comp": "lblTitle",
+          "prop": "FontSize",
+          "op": "equals",
+          "value": 14
+        },
+        {
+          "comp": "lblTitle",
+          "prop": "Parent",
+          "op": "equals",
+          "value": "pnlHeader"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+/* portal.css — login, teacher and admin dashboards, tables, dialogs, print/export. */
+.app-bar { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) var(--sp-4);
+  background: linear-gradient(var(--title-top), var(--title-bot)); border-bottom: 1px solid var(--edge); color: var(--title-ink); }
+.app-bar h1 { font-size: var(--fs-2); margin: 0; font-weight: 600; }
+.app-bar .spacer { flex: 1; }
+.app-bar .who { font-size: var(--fs-0); }
+
+.page { max-width: 1180px; margin: 0 auto; padding: var(--sp-4); display: grid; gap: var(--sp-4); }
+.panel { background: var(--window); border: 1px solid var(--edge); }
+.panel > header { padding: var(--sp-1) var(--sp-3); background: linear-gradient(var(--title-top), var(--title-bot));
+  border-bottom: 1px solid var(--edge); color: var(--title-ink); font-weight: 600; display: flex; align-items: center; gap: var(--sp-2); }
+.panel > header .spacer { flex: 1; }
+.panel .body { padding: var(--sp-3); display: grid; gap: var(--sp-3); }
+.row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: end; }
+.field { display: grid; gap: var(--sp-1); }
+.field > label { font-size: var(--fs-0); color: var(--ink-soft); }
+
+input[type="text"], input[type="password"], input[type="number"], select, textarea {
+  font: inherit; color: var(--ink); background: var(--window); border: 1px solid var(--edge); border-radius: var(--radius); padding: 4px 6px; min-height: 28px; }
+textarea { width: 100%; min-height: 110px; font-family: var(--font-code); }
+button, .btn { font: inherit; color: var(--ink); cursor: pointer; padding: 4px 14px; min-height: 28px; border: 1px solid var(--edge);
+  border-radius: var(--radius); background: linear-gradient(#fafafa, #dcdcdc); }
+button:hover { background: linear-gradient(#ffffff, #e6eefb); border-color: var(--select); }
+button[disabled] { opacity: .5; cursor: not-allowed; }
+button.primary { background: linear-gradient(#4f86d9, #2b5db3); color: #fff; border-color: #1e4a96; }
+button.danger { color: var(--bad); }
+
+table { border-collapse: collapse; width: 100%; background: var(--window); }
+th, td { text-align: left; padding: 5px 8px; border: 1px solid var(--edge-soft); vertical-align: top; }
+th { background: var(--btnface); font-weight: 600; position: sticky; top: 0; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.table-wrap { overflow: auto; max-height: 60vh; border: 1px solid var(--edge-soft); }
+tr[data-state="pass"] td:first-child { box-shadow: inset 4px 0 var(--ok); }
+tr[data-state="fail"] td:first-child { box-shadow: inset 4px 0 var(--bad); }
+
+.badge { display: inline-block; padding: 0 6px; border: 1px solid currentColor; font-size: var(--fs-0); }
+.badge.ok { color: var(--ok); background: var(--ok-bg); } .badge.bad { color: var(--bad); background: var(--bad-bg); }
+.msg { padding: var(--sp-2) var(--sp-3); border: 1px solid var(--edge); background: var(--warn-bg); }
+.msg.error { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.msg.success { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+.muted { color: var(--ink-soft); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--sp-3); }
+.kpi { border: 1px solid var(--edge); background: var(--window); padding: var(--sp-2) var(--sp-3); }
+.kpi b { display: block; font-size: var(--fs-4); font-variant-numeric: tabular-nums; }
+.bar { height: 8px; background: var(--edge-soft); min-width: 60px; } .bar > i { display: block; height: 100%; background: var(--select); }
+
+dialog { border: 1px solid var(--edge); padding: 0; max-width: min(900px, 94vw); width: 100%; background: var(--window); color: var(--ink); }
+dialog::backdrop { background: rgba(20, 30, 50, .45); }
+dialog > header { padding: var(--sp-2) var(--sp-3); background: linear-gradient(var(--title-top), var(--title-bot)); font-weight: 600; color: var(--title-ink); }
+dialog .body { padding: var(--sp-3); max-height: 70vh; overflow: auto; }
+dialog > footer { padding: var(--sp-2) var(--sp-3); display: flex; gap: var(--sp-2); justify-content: flex-end; border-top: 1px solid var(--edge-soft); }
+pre.code { font-family: var(--font-code); background: var(--btnface); border: 1px solid var(--edge-soft); padding: var(--sp-3); overflow: auto; white-space: pre; }
+
+/* Login */
+.login-card { max-width: 380px; margin: 10vh auto 0; }
+
+@media print {
+  .app-bar, button, .no-print, dialog > footer { display: none !important; }
+  .page { max-width: none; padding: 0; } .panel { border: none; }
+  .table-wrap { max-height: none; overflow: visible; }
+  html { background: #fff; color: #000; }
+}
+
+/* First-run setup wizard */
+.setup-card { max-width: 680px; }
+.stepper { display: flex; flex-wrap: wrap; gap: var(--sp-2); list-style: none; padding: 0; margin: 0 0 var(--sp-3); counter-reset: none; }
+.stepper li { padding: 3px 10px; border: 1px solid var(--edge); background: var(--window); color: var(--ink-soft); font-size: var(--fs-0); }
+.stepper li[aria-current="step"] { background: var(--select); color: var(--select-ink); border-color: var(--select); font-weight: 600; }
+.stepper li.is-done { color: var(--ok); border-color: var(--ok); }
+.stepper li.is-done::after { content: " ✓"; }
+.strength { display: flex; align-items: center; gap: var(--sp-2); }
+.strength meter { width: 180px; height: 10px; }
+.reqs, .problems { margin: 0; padding-left: 1.2em; font-size: var(--fs-0); }
+.problems { color: var(--bad); }
+.field small { display: block; }
+label.inline { display: flex; align-items: center; gap: var(--sp-2); }
+button.linklike { border: 0; background: none; color: var(--select); text-decoration: underline; padding: 0; min-height: 0; cursor: pointer; }
+a.btn { display: inline-block; text-decoration: none; padding: 4px 14px; line-height: 20px; }
+.setup-card input[type="text"], .setup-card input[type="password"] { width: 100%; max-width: 420px; }
+
+/* diff view in the review dialog */
+pre.diff { max-height: 280px; } pre.diff span { display: block; }
+.diff-add { background: var(--ok-bg); color: var(--ok); } .diff-del { background: var(--bad-bg); color: var(--bad); } .diff-hunk { color: var(--select); font-weight: 600; }
+
+/* honeypot: invisible to people, tempting to bots */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

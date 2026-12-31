@@ -1,0 +1,41 @@
+{
+  "taskId": "m2-tuckshop-total",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "2.50 x 3 = 7.5",
+      "weight": 1,
+      "inputs": {
+        "edtPrice": "2.50",
+        "edtQty": "3"
+      },
+      "trigger": "btnCalcClick",
+      "assertions": [
+        {
+          "comp": "lblTotal",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "7\\.5"
+        }
+      ]
+    },
+    {
+      "id": "hid-2",
+      "name": "Quantity zero",
+      "weight": 1,
+      "inputs": {
+        "edtPrice": "9.99",
+        "edtQty": "0"
+      },
+      "trigger": "btnCalcClick",
+      "assertions": [
+        {
+          "comp": "lblTotal",
+          "prop": "Caption",
+          "op": "regex",
+          "value": "0"
+        }
+      ]
+    }
+  ]
+}

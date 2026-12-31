@@ -1,0 +1,36 @@
+{
+  "taskId": "a2-t5",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "redReceipt at 232, 16 sized 224 x 216",
+      "weight": 1,
+      "assertions": [
+        {
+          "comp": "redReceipt",
+          "prop": "Left",
+          "op": "equals",
+          "value": 232
+        },
+        {
+          "comp": "redReceipt",
+          "prop": "Top",
+          "op": "equals",
+          "value": 16
+        },
+        {
+          "comp": "redReceipt",
+          "prop": "Width",
+          "op": "equals",
+          "value": 224
+        },
+        {
+          "comp": "redReceipt",
+          "prop": "Height",
+          "op": "equals",
+          "value": 216
+        }
+      ]
+    }
+  ]
+}

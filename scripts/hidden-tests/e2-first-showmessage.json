@@ -1,0 +1,33 @@
+{
+  "taskId": "e2-first-showmessage",
+  "hiddenTests": [
+    {
+      "id": "hid-1",
+      "name": "Exact message text",
+      "weight": 1,
+      "trigger": "btnAlertClick",
+      "assertions": [
+        {
+          "comp": "@messages",
+          "prop": "first",
+          "op": "equals",
+          "value": "Welcome to Grade 10 IT!"
+        }
+      ]
+    },
+    {
+      "id": "hid-2",
+      "name": "Exactly one dialog",
+      "weight": 1,
+      "trigger": "btnAlertClick",
+      "assertions": [
+        {
+          "comp": "@messages",
+          "prop": "count",
+          "op": "equals",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}
