@@ -289,7 +289,7 @@ function showCode(student, rv, sel) {
   const list = (title, suite) => el("div", {}, el("h3", { textContent: `${title}: ${suite.passed}/${suite.total}` }),
     el("ul", { className: "test-list" }, ...suite.results.map((r) => el("li", { dataset: { state: r.passed ? "pass" : "fail" }, textContent: `${r.passed ? "PASS" : "FAIL"} – ${r.name}${r.error ? ` ${r.error.dcc ?? `[${r.error.code}]`} ${r.error.message}` : ""}` }))));
   $("code-tests").replaceChildren(el("h3", { textContent: "Changes made (starter → final)" }), diff, list("Public tests (re-run now)", pub),
-    ...(hid ? [list("Hidden tests", hid)] : mk ? [el("p", { textContent: `Hidden tests (recorded ${fmtDay(mk.recordedAt)}): ${mk.hiddenPassed}/${mk.hiddenTotal} = ${mk.hiddenScorePct}%` })] : []));
+    ...(hid ? [list("Hidden tests", hid)] : mk?.hiddenScorePct != null ? [el("p", { textContent: `Hidden tests (recorded ${fmtDay(mk.recordedAt)}): ${mk.hiddenPassed}/${mk.hiddenTotal} = ${mk.hiddenScorePct}%` })] : []));
   $("code-dialog").showModal();
 }
 

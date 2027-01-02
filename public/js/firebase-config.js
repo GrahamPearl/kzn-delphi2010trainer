@@ -16,7 +16,7 @@
 export const PINNED_SDK_VERSION = "10.14.1";
 
 /** Base URL that serves the SDK ES modules. */
-const SDK_BASE = `https://www.gstatic.com/firebasejs/${PINNED_SDK_VERSION}`;
+const SDK_BASE = new URL("../vendor/firebase", import.meta.url).href;
 
 const appSdk = await import(`${SDK_BASE}/firebase-app.js`);
 const authSdk = await import(`${SDK_BASE}/firebase-auth.js`);
@@ -27,7 +27,7 @@ const fsSdk = await import(`${SDK_BASE}/firebase-firestore.js`);
  * Firebase console → Project settings → Your apps → SDK setup and configuration.
  * @type {{apiKey:string, authDomain:string, projectId:string, storageBucket:string, messagingSenderId:string, appId:string}}
  */
-const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyCE_r9OyBd00T6q-D0tXDdKEvx-enWD9Ak",
   authDomain: "kzn-inft-delphi-trainer.firebaseapp.com",
   projectId: "kzn-inft-delphi-trainer",

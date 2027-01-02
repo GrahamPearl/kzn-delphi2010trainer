@@ -6,6 +6,8 @@
   <title>Embarcadero Delphi 2010 – INFT Platform</title>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/delphi2010.css">
+  <link rel="stylesheet" href="css/ide-shell.css">
+  <link rel="stylesheet" href="css/ide-themes.css">
 </head>
 <body>
   <!-- Mount hook: js/pages/ide-ui.js builds the IDE inside #ide-root (?task=<id>&module=<id> or ?sandbox=1). -->
@@ -29,9 +31,9 @@
 
     <div class="d2-toolbar" role="toolbar" aria-label="IDE actions">
       <div class="d2-group">
-        <button type="button" class="d2-btn run" id="btn-run" title="Compile and run (F9)">▶ Run (F9)</button>
-        <button type="button" class="d2-btn stop" id="btn-stop" title="Stop the running form">■ Reset</button>
-        <button type="button" class="d2-btn" id="btn-compile" title="Syntax check"><b class="tick">✓</b> Compile</button>
+        <button type="button" class="d2-btn run" id="btn-run" title="Compile and run (F9)">Run (F9)</button>
+        <button type="button" class="d2-btn stop" id="btn-stop" title="Stop the running form">Reset</button>
+        <button type="button" class="d2-btn" id="btn-compile" title="Syntax check">Compile</button>
         <span class="d2-sep"></span>
         <button type="button" class="d2-btn" id="btn-snap" aria-pressed="true" title="Snap to the 8px grid">Snap Grid: ON</button>
         <button type="button" class="d2-btn" id="btn-center" title="Centre horizontally on the form">Align Center</button>
@@ -168,5 +170,7 @@ edt1.Text, lbl1.Caption, pnl1.Color := clSkyBlue, chk1.Checked, sed1.Value</div>
     </dialog>
   </div>
   <script type="module" src="js/pages/ide-ui.js"></script>
+  <script type="module" src="js/shell.js"></script>
+  <script type="module" src="js/skin.js"></script>
 </body>
 </html>
